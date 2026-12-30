@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cevichería El Pregón</title>
+<meta name="claude:search" content="Página web de demostración para una cevichería ficticia. El visitante ve la carta, filtra platos, arma su pedido y lo envía por WhatsApp. Estilo de afiche peruano en amarillo ají, morado y verde limón, con un plato de ceviche ilustrado. Sirve como plantilla de restaurante con carrito.">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--aji:#ffc42b;--mora:#6d1450;--noche:#2a0a22;--limon:#c3e03a;--papel:#fff;--gris:#6b5565}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;color-scheme:light;background:var(--papel);color:var(--noche);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.logo{font-family:"Lilita One",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}
+h2{font-size:clamp(32px,5vw,46px)}p{margin:0}
+a{color:inherit}button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--mora);outline-offset:3px}
+.band{padding:clamp(40px,6vw,76px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 24px;border:0;border-radius:12px;background:var(--mora);color:#fff;font-weight:800;text-decoration:none}
+.btn:hover{background:var(--noche)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.demo{background:var(--noche);color:#fff;font-size:14px;text-align:center;padding:7px 16px}
+nav{position:sticky;top:0;z-index:5;background:var(--aji);padding:10px max(5vw,16px)}
+nav .in{display:flex;align-items:center;gap:22px}
+.logo{font-size:26px;text-decoration:none;margin-right:auto}
+nav a:not(.logo){font-weight:600;text-decoration:none;padding:10px 0}nav a:hover{text-decoration:underline}
+#abrir{min-height:44px;padding:8px 16px}
+@media(max-width:620px){nav a:not(.logo){display:none}.logo{font-size:22px}}
+.hero{background:var(--aji);padding-block:clamp(20px,3vw,44px) 0;overflow:hidden}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:24px;align-items:center}
+h1{font-size:clamp(40px,6.4vw,76px)}
+.hero p{font-size:19px;margin:18px 0 24px;max-width:36ch}
+.hero svg{display:block;width:100%;margin-bottom:-9%}
+.estado{display:flex;align-items:center;gap:9px;margin-top:22px;font-weight:600;padding-bottom:32px}
+.estado i{width:12px;height:12px;border-radius:50%;background:#1f8a3b;flex:none}.estado.no i{background:#b3261e}
+@media(max-width:620px){.hero .in{grid-template-columns:minmax(0,1fr);gap:0}.estado{padding-bottom:14px}.hero svg{width:112%;margin:0 -6% -24%}}
+</style>
+<div class="demo">Demo: el negocio, los precios y los datos son ficticios.</div>
+<nav><div class="in"><a class="logo" href="#inicio" data-n="nombre">El Pregón</a><a href="#carta">Carta</a><a href="#visitanos">Visítanos</a><button class="btn" id="abrir" type="button">Mi pedido (<span id="cant">0</span>)</button></div></nav>
+
+<header class="band hero" id="inicio"><div class="in">
+<div><h1>Ceviche fresco, hecho al momento</h1>
+<p>Arma tu pedido aquí y envíalo por WhatsApp. Para llevar, delivery o en mesa.</p>
+<a class="btn" href="#carta">Ver la carta</a>
+<div class="estado" id="estado"><i></i><span></span></div></div>
+<svg viewBox="0 0 600 560" role="img" aria-label="Plato de ceviche con camote, choclo, cebolla morada y limón">
+<defs>
+<linearGradient id="pl" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#e9dce8"/></linearGradient>
+<linearGradient id="ca" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff9a2e"/><stop offset="1" stop-color="#e8641b"/></linearGradient>
+<g id="pez"><path d="M4 26 40 6q8-4 16 0l30 16q8 5 6 14l-5 24q-2 8-10 11L46 86q-8 3-15-2L6 66q-6-5-6-12z" fill="#fffaf2"/><path d="M0 54 44 48 92 34l-5 26q-2 8-10 11L46 86q-8 3-15-2L6 66q-6-5-6-12z" fill="#f0d6c8"/><path d="M18 27 46 13M30 34 66 18" stroke="#f4b9a6" stroke-width="4" stroke-linecap="round"/></g>
+<g id="ceb" fill="none" stroke-linecap="round"><path d="M0 40Q50-22 118 22" stroke="#a3276f" stroke-width="13"/><path d="M4 38Q52-16 114 21" stroke="#f3c2de" stroke-width="5"/></g>
+<g id="aro"><circle r="19" fill="#e0301e"/><circle r="11" fill="#ffd9a0"/><circle cx="-4" cy="-3" r="2.5" fill="#fff"/><circle cx="4" cy="3" r="2.5" fill="#fff"/></g>
+<g id="gr"><rect width="25" height="22" rx="9" fill="#fff3bf"/><path d="M3 15q10 7 20-1-2 8-9 8H9q-5 0-6-7z" fill="#ecca6a"/></g>
+</defs>
+<circle cx="318" cy="306" r="246" fill="#e39f0b"/>
+<circle cx="300" cy="288" r="246" fill="url(#pl)"/><circle cx="300" cy="288" r="196" fill="#f7eef5"/><path d="M104 288a196 196 0 0 1 392 0 200 190 0 0 0-392 0z" fill="#ddc9da"/>
+<path d="M150 250q-30-60 34-78 10-52 70-34 36-40 78 2 60-18 72 40 56 16 36 76 30 50-22 84-8 62-72 52-40 44-88 8-62 14-72-42-60-34-36-108z" fill="#4f9a34"/>
+<path d="M172 256q-18-46 34-60 12-40 60-26 34-24 64 8 50-8 58 38" fill="none" stroke="#8cc957" stroke-width="9" stroke-linecap="round"/>
+<g><circle cx="170" cy="352" r="50" fill="#a8400f"/><circle cx="166" cy="345" r="50" fill="url(#ca)"/><circle cx="166" cy="345" r="36" fill="none" stroke="#ffc07a" stroke-width="4"/><circle cx="238" cy="410" r="50" fill="#a8400f"/><circle cx="234" cy="402" r="50" fill="url(#ca)"/><circle cx="234" cy="402" r="36" fill="none" stroke="#ffc07a" stroke-width="4"/></g>
+<g><use href="#pez" x="196" y="196"/><use href="#pez" x="284" y="170"/><use href="#pez" x="352" y="222"/><use href="#pez" x="226" y="270"/><use href="#pez" x="312" y="282"/><use href="#pez" x="262" y="222"/></g>
+<g><use href="#gr" x="374" y="330"/><use href="#gr" x="402" y="322"/><use href="#gr" x="388" y="354"/><use href="#gr" x="416" y="346"/><use href="#gr" x="360" y="356"/><use href="#gr" x="376" y="380"/><use href="#gr" x="404" y="374"/><use href="#gr" x="430" y="326"/><use href="#gr" x="348" y="382"/></g>
+<g><use href="#ceb" x="206" y="190"/><use href="#ceb" transform="translate(300 178) rotate(24)"/><use href="#ceb" transform="translate(238 268) rotate(-14)"/><use href="#ceb" transform="translate(424 268) rotate(150)"/><use href="#ceb" transform="translate(276 230) rotate(8)"/></g>
+<use href="#aro" x="258" y="252"/><use href="#aro" x="352" y="226"/><use href="#aro" x="330" y="318"/>
+<g fill="#2f7d2b"><path d="M296 214q20-22 34-2-14 18-34 2zM232 300q8-26 28-12-6 22-28 12zM388 286q24-8 24 12-20 8-24-12z"/></g>
+<g transform="translate(476 108)"><circle cx="9" cy="10" r="68" fill="#d99506"/><circle r="68" fill="#5d9b1c"/><circle r="59" fill="#f3f7c9"/><g fill="#c3e03a"><path id="gj" d="M0-6-17-46Q0-58 17-46z"/><use href="#gj" transform="rotate(60)"/><use href="#gj" transform="rotate(120)"/><use href="#gj" transform="rotate(180)"/><use href="#gj" transform="rotate(240)"/><use href="#gj" transform="rotate(300)"/></g></g>
+</svg></div></header>
+
+<style>
+#carta .top{display:flex;flex-wrap:wrap;gap:18px 28px;align-items:end;justify-content:space-between;margin-bottom:26px}
+#filtros{display:flex;flex-wrap:wrap;gap:8px}
+#filtros button{min-height:44px;padding:8px 16px;border:2px solid var(--mora);border-radius:12px;background:#fff;font-weight:600}
+#filtros [aria-pressed=true]{background:var(--mora);color:#fff}
+#platos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:56px}
+.plato{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 18px;align-items:center;padding:20px 0;border-top:2px solid #eadfe7}
+.plato h3{font-size:20px;line-height:1.2;margin:0}.plato p{color:var(--gris);font-size:16px}
+.plato b{font:400 25px "Lilita One",Impact,sans-serif;text-align:right;color:var(--mora);white-space:nowrap}
+.tag{display:inline-block;background:var(--limon);border-radius:6px;padding:1px 8px;font-size:14px;font-weight:600;margin-left:6px}
+.mas{min-height:44px;border:0;border-radius:12px;background:var(--aji);font-weight:800;padding:6px 16px}.mas:hover{background:var(--limon)}
+.num{display:inline-flex;align-items:center;gap:4px;font-weight:800}.num button{width:44px;height:44px;border:0;border-radius:12px;background:var(--aji);font-size:21px;font-weight:800}.num span{min-width:26px;text-align:center}
+@media(max-width:760px){#platos{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="carta"><div class="in"><div class="top"><h2>Nuestra carta</h2><div id="filtros" role="group" aria-label="Filtrar carta"></div></div><div id="platos"></div></div></section>
+
+<style>
+.duo{background:var(--mora);color:#fff}.duo .in{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:center}
+.duo p{font-size:19px;margin-top:12px;max-width:46ch}.duo strong{display:block;font:400 clamp(58px,10vw,112px)/1 "Lilita One",Impact,sans-serif;color:var(--limon)}
+.duo .btn{background:var(--limon);color:var(--noche);margin-top:14px}.duo .btn:hover{background:#fff}.duo :focus-visible{outline-color:#fff}
+@media(max-width:620px){.duo .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band duo"><div class="in"><div><h2>Dúo marino para compartir</h2><p>Ceviche clásico, chicharrón de pescado y una jarra de chicha morada. Alcanza para dos personas.</p></div><div><strong id="duoP">S/ 69</strong><button class="btn" id="duoB" type="button">Agregar al pedido</button></div></div></section>
+
+<style>
+#visitanos .in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}#visitanos h2{grid-column:1/-1}
+#visitanos h3{margin:0 0 6px;font-size:20px}#visitanos .btn{margin-top:14px}
+#horas{display:grid;grid-template-columns:auto auto;gap:2px 20px;justify-content:start;margin:0}#horas dd{margin:0;font-weight:600}
+@media(max-width:760px){#visitanos .in{grid-template-columns:minmax(0,1fr)}}
+footer{background:var(--aji);padding:30px max(5vw,16px)}footer .in{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center}
+</style>
+<section class="band" id="visitanos"><div class="in"><h2>Visítanos</h2>
+<div><h3>Dónde estamos</h3><p id="dir"></p><a class="btn" id="mapa" href="#">Abrir en Google Maps</a></div>
+<div><h3>Horario</h3><dl id="horas"></dl></div>
+<div><h3>Cómo pagar</h3><p id="pagos"></p><p style="margin-top:12px">El costo del delivery se confirma por WhatsApp según tu zona.</p></div>
+</div></section>
+<footer><div class="in"><span class="logo" data-n="nombre">El Pregón</span><span>Ceviches y mariscos</span></div></footer>
+
+<style>
+dialog{border:0;padding:0;margin:0 0 0 auto;width:min(460px,100%);height:100dvh;max-height:none;max-width:none;background:#fff;color:var(--noche)}
+dialog::backdrop{background:#2a0a22b3}
+.pan{padding:20px 20px 30px;display:grid;gap:16px}.pan header{display:flex;justify-content:space-between;align-items:center}.pan h2{font-size:32px}
+#cerrar{width:44px;height:44px;border:0;border-radius:12px;background:#f1e8ef;font-size:24px}
+.lin{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:10px 0;border-bottom:2px solid #eadfe7}
+.tot{display:flex;justify-content:space-between;font:400 28px "Lilita One",Impact,sans-serif}
+.pan label{display:grid;gap:5px;font-weight:600}.pan input:not([type=radio]),.pan textarea{width:100%;min-height:48px;padding:10px 12px;border:2px solid #bda5b7;border-radius:10px;font-size:16px;font-weight:400;background:#fff}
+fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}legend{font-weight:600;margin-bottom:5px;padding:0}
+.pan fieldset label{display:flex;align-items:center;gap:7px;min-height:44px;padding:4px 13px;border:2px solid #bda5b7;border-radius:10px}fieldset label:has(:checked){background:var(--limon);border-color:var(--noche)}
+#err{color:#a11313;font-weight:600}#err:empty{display:none}
+#copia{min-height:44px;border:0;background:none;text-decoration:underline;font-weight:600}
+[hidden]{display:none!important}
+</style>
+<dialog id="pedido" aria-labelledby="pt"><form class="pan" id="f" novalidate>
+<header><h2 id="pt">Mi pedido</h2><button id="cerrar" type="button" aria-label="Cerrar">×</button></header>
+<div id="lineas"></div><div class="tot"><span>Total</span><span id="total"></span></div>
+<div id="datos" style="display:grid;gap:16px">
+<fieldset><legend>¿Cómo lo quieres?</legend><label><input type="radio" name="modo" id="m1" value="Delivery" checked>Delivery</label><label><input type="radio" name="modo" id="m2" value="Recojo en local">Recojo</label><label><input type="radio" name="modo" id="m3" value="En mesa">En mesa</label></fieldset>
+<label>Tu nombre<input id="nom" autocomplete="name"></label>
+<label id="ld">Dirección y referencia<input id="dirc" autocomplete="street-address"></label>
+<label>Indicaciones (opcional)<textarea id="nota" rows="2" placeholder="Ejemplo: sin picante"></textarea></label>
+<p id="err" role="alert"></p>
+<button class="btn" type="submit">Enviar por WhatsApp</button><button id="copia" type="button">Copiar el pedido</button>
+<a id="wa" class="btn" target="_blank" rel="noopener" hidden>Abrir WhatsApp</a>
+</div></form></dialog>
+
+<script>
+{
+// ===== DATOS DEL NEGOCIO: cambia solo esta parte para cada cliente =====
+const NEGOCIO = {
+  nombre: "El Pregón",
+  whatsapp: "",            // Con código de país y sin "+": 519XXXXXXXX. Vacío = WhatsApp deja elegir el contacto (demo).
+  direccion: "Av. Ejemplo 123, Lima",
+  pagos: "Yape, Plin, efectivo y tarjeta en el local.",
+  // 0 = domingo ... 6 = sábado. [abre, cierra] en hora de Lima, o null si no atiende.
+  horario: { 1: null, 2: [11, 17], 3: [11, 17], 4: [11, 17], 5: [11, 18], 6: [10, 18], 0: [10, 18] }
+};
+const CARTA = [
+  { id: "cl", cat: "Ceviches", n: "Ceviche clásico", d: "Pescado del día, limón, ají limo, camote y choclo", p: 32, t: "El más pedido" },
+  { id: "mx", cat: "Ceviches", n: "Ceviche mixto", d: "Pescado, calamar, pulpo y langostinos", p: 38 },
+  { id: "ro", cat: "Ceviches", n: "Ceviche al rocoto", d: "Crema de rocoto y chicharrón de calamar", p: 40, t: "Picante" },
+  { id: "ti", cat: "Ceviches", n: "Tiradito al ají amarillo", d: "Láminas de pescado en crema de ají amarillo", p: 34 },
+  { id: "am", cat: "Calientes", n: "Arroz con mariscos", d: "Salteado al wok, con salsa criolla", p: 38 },
+  { id: "ja", cat: "Calientes", n: "Jalea mixta", d: "Pescado y mariscos crocantes, yuca y tártara", p: 45 },
+  { id: "ch", cat: "Calientes", n: "Chicharrón de pescado", d: "Con yuca frita y salsa criolla", p: 34 },
+  { id: "pa", cat: "Calientes", n: "Parihuela", d: "Sopa concentrada de pescado y mariscos", p: 42 },
+  { id: "cm", cat: "Bebidas", n: "Jarra de chicha morada", d: "Hecha en casa, 1 litro", p: 15 },
+  { id: "li", cat: "Bebidas", n: "Limonada frozen", d: "Vaso de 500 ml", p: 9 },
+  { id: "du", cat: "Combos", n: "Dúo marino", d: "Ceviche clásico, chicharrón de pescado y jarra de chicha", p: 69, t: "Para dos" }
+];
+// ===== FIN DE LOS DATOS =====
+
+const $ = i => document.getElementById(i), sol = n => "S/ " + n;
+let car = {}, cat = "Todo";
+const campos = ["nom", "dirc", "nota"];
+try {
+  const g = JSON.parse(localStorage.getItem("pedido") || "{}");
+  for (const p of CARTA) if (g.car?.[p.id] > 0) car[p.id] = Math.min(99, Math.floor(g.car[p.id]));
+  campos.forEach(i => $(i).value = g[i] || "");
+  const r = [...document.getElementsByName("modo")].find(x => x.value === g.modo); if (r) r.checked = true;
+} catch {}
+const modo = () => document.querySelector("[name=modo]:checked").value;
+const guardar = () => { try { localStorage.setItem("pedido", JSON.stringify({ car, modo: modo(), ...Object.fromEntries(campos.map(i => [i, $(i).value])) })); } catch {} };
+
+const num = p => `<span class="num"><button type="button" data-id="${p.id}" data-d="-1" aria-label="Quitar un ${p.n}">−</button><span>${car[p.id]}</span><button type="button" data-id="${p.id}" data-d="1" aria-label="Agregar un ${p.n}">+</button></span>`;
+const total = () => CARTA.reduce((s, p) => s + (car[p.id] || 0) * p.p, 0);
+
+function pintar() {
+  $("filtros").innerHTML = ["Todo", ...new Set(CARTA.map(p => p.cat))].map(c => `<button type="button" data-c="${c}" aria-pressed="${c === cat}">${c}</button>`).join("");
+  $("platos").innerHTML = CARTA.filter(p => cat === "Todo" || p.cat === cat).map(p => `<article class="plato"><h3>${p.n}${p.t ? `<span class="tag">${p.t}</span>` : ""}</h3><b>${sol(p.p)}</b><p>${p.d}</p>${car[p.id] ? num(p) : `<button type="button" class="mas" data-id="${p.id}" data-d="1" aria-label="Agregar ${p.n}">Agregar</button>`}</article>`).join("");
+  const l = CARTA.filter(p => car[p.id]);
+  $("cant").textContent = l.reduce((s, p) => s + car[p.id], 0);
+  $("lineas").innerHTML = l.map(p => `<div class="lin"><div><strong>${p.n}</strong><br>${sol(p.p * car[p.id])}</div>${num(p)}</div>`).join("") || "<p>Aún no agregas platos. Elige algo de la carta y aparecerá aquí.</p>";
+  $("total").textContent = sol(total());
+  $("datos").hidden = !l.length;
+  $("ld").hidden = modo() !== "Delivery";
+}
+function mover(id, d) {
+  car[id] = Math.min(99, (car[id] || 0) + d); if (car[id] <= 0) delete car[id];
+  $("wa").hidden = true; guardar(); pintar();
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.d) {
+    const { id, d } = b.dataset, zona = b.closest("#lineas,#platos").id;
+    mover(id, +d);
+    ($(zona).querySelector(`[data-id="${id}"][data-d="${d}"]`) || $(zona).querySelector(`[data-id="${id}"]`) || $("cerrar")).focus();
+  }
+  if (b.dataset.c) { cat = b.dataset.c; pintar(); $("filtros").querySelector("[aria-pressed=true]").focus(); }
+});
+
+function mensaje() {
+  const m = modo();
+  return [`Hola, ${NEGOCIO.nombre}. Quiero hacer este pedido:`, "", ...CARTA.filter(p => car[p.id]).map(p => `- ${car[p.id]} x ${p.n}: ${sol(p.p * car[p.id])}`), "", `*Total: ${sol(total())}*${m === "Delivery" ? " (más delivery)" : ""}`, "", `Modalidad: ${m}`, `Nombre: ${$("nom").value.trim()}`, m === "Delivery" ? `Dirección: ${$("dirc").value.trim()}` : null, $("nota").value.trim() ? `Indicaciones: ${$("nota").value.trim()}` : null].filter(x => x !== null).join("\n");
+}
+function valido() {
+  const falta = !$("nom").value.trim() ? ["nom", "Escribe tu nombre."] : modo() === "Delivery" && !$("dirc").value.trim() ? ["dirc", "Escribe la dirección para el delivery."] : null;
+  $("err").textContent = falta ? falta[1] : ""; if (falta) $(falta[0]).focus();
+  return !falta;
+}
+$("f").addEventListener("submit", e => {
+  e.preventDefault(); if (!valido()) return;
+  const a = $("wa"); a.href = `https://wa.me/${NEGOCIO.whatsapp}?text=${encodeURIComponent(mensaje())}`;
+  a.hidden = false; a.click(); // si el navegador lo bloquea, queda el botón visible
+});
+$("copia").addEventListener("click", async () => {
+  if (!valido()) return;
+  try { await navigator.clipboard.writeText(mensaje()); $("copia").textContent = "Pedido copiado"; } catch { $("copia").textContent = "No se pudo copiar"; }
+  setTimeout(() => $("copia").textContent = "Copiar el pedido", 2500);
+});
+$("f").addEventListener("input", () => { $("wa").hidden = true; $("err").textContent = ""; $("ld").hidden = modo() !== "Delivery"; guardar(); });
+$("abrir").addEventListener("click", () => $("pedido").showModal());
+$("cerrar").addEventListener("click", () => $("pedido").close());
+$("pedido").addEventListener("click", e => { if (e.target === $("pedido")) $("pedido").close(); });
+$("duoB").addEventListener("click", () => { mover("du", 1); $("pedido").showModal(); });
+
+document.querySelectorAll("[data-n]").forEach(e => e.textContent = NEGOCIO[e.dataset.n]);
+$("dir").textContent = NEGOCIO.direccion; $("pagos").textContent = NEGOCIO.pagos;
+$("duoP").textContent = sol(CARTA.find(p => p.id === "du").p);
+$("mapa").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(NEGOCIO.direccion);
+const DIAS = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"], hr = h => `${h % 12 || 12} ${h < 12 ? "a. m." : "p. m."}`;
+$("horas").innerHTML = [1, 2, 3, 4, 5, 6, 0].map(d => `<dt>${DIAS[d]}</dt><dd>${NEGOCIO.horario[d] ? NEGOCIO.horario[d].map(hr).join(" – ") : "Cerrado"}</dd>`).join("");
+function estado() {
+  const t = new Date(Date.now() - 5 * 36e5), d = t.getUTCDay(), h = t.getUTCHours(), hoy = NEGOCIO.horario[d]; // Lima es UTC-5 todo el año
+  const ab = hoy && h >= hoy[0] && h < hoy[1];
+  let s = `Abierto ahora, hasta las ${ab ? hr(hoy[1]) : ""}`;
+  if (!ab) for (let i = 0; i < 8; i++) { const k = (d + i) % 7, x = NEGOCIO.horario[k]; if (x && (i || h < x[0])) { s = `Cerrado. Abrimos ${i === 0 ? "hoy" : i === 1 ? "mañana" : "el " + DIAS[k].toLowerCase()} a las ${hr(x[0])}`; break; } }
+  $("estado").classList.toggle("no", !ab); $("estado").querySelector("span").textContent = s;
+}
+estado(); setInterval(estado, 60000); pintar();
+}
+</script>
+</body>
+</html>
