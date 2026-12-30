@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cevichería El Pregón</title>
 <meta name="claude:search" content="Página web de demostración para una cevichería ficticia. El visitante ve platos destacados, filtra la carta, arma su pedido y pide una reserva por WhatsApp. Estilo alegre de playa: mar turquesa, arena, sol y coral, con un plato de ceviche que flota sobre una playa ilustrada y fotos de cada plato. Sirve como plantilla de restaurante con carrito y reservas.">
+<!-- Vista previa al compartir el enlace: cambia textos y dirección para cada cliente -->
+<meta name="description" content="Mira la carta, arma tu pedido y reserva tu mesa por WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cevichería El Pregón">
+<meta property="og:description" content="Mira la carta, arma tu pedido y reserva tu mesa por WhatsApp.">
+<meta property="og:url" content="https://cristianquitos.github.io/demo-restaurante/">
+<meta property="og:image" content="https://cristianquitos.github.io/demo-restaurante/fotos/portada.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="theme-color" content="#12c2d3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%2312c2d3'/%3E%3Cpath d='M10 32q12-17 28-10 5 2 8 6l9-8v24l-9-8q-3 4-8 6-16 7-28-10z' fill='%23fff'/%3E%3Ccircle cx='21' cy='30' r='3' fill='%23063b52'/%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{--mar:#12c2d3;--cielo:#8be6f0;--espuma:#e3fafb;--tinta:#063b52;--sol:#ffd53d;--coral:#d93a22;--arena:#ffe5a8;--gris:#3f6373}
@@ -39,7 +49,8 @@ nav .in{display:flex;align-items:center;gap:22px}
 .logo{font-size:27px;text-decoration:none}nav .logo{margin-right:auto;color:#00708c}
 nav a:not(.logo){font-weight:600;text-decoration:none;padding:10px 0}nav a:hover{text-decoration:underline}
 #abrir{min-height:44px;padding:8px 18px;white-space:nowrap}
-@media(max-width:760px){nav a:not(.logo){display:none}.logo{font-size:23px}}
+@media(max-width:760px){html{scroll-padding-top:116px}nav{padding-bottom:2px}nav .in{flex-wrap:wrap;gap:2px 0;justify-content:space-between}nav .in::after{content:"";order:1;flex-basis:100%}nav a:not(.logo){order:2;padding:9px 0;font-size:16px}#abrir{order:0}.logo{font-size:23px}}
+@media(min-width:761px){h1 span{display:block}h1{max-width:none}}
 .hero{position:relative;z-index:2;background:var(--cielo);padding:0 max(5vw,16px);height:clamp(570px,48vw,900px);display:flex;align-items:flex-start}
 .hero>svg{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
 .plato3{position:absolute;right:max(3vw,calc(50% - 640px));bottom:-9vw;width:min(46vw,760px);z-index:3;pointer-events:none}.plato3 img{display:block;width:100%;height:auto;filter:drop-shadow(0 26px 18px #063b5259)}
@@ -73,7 +84,7 @@ h1{font-size:clamp(44px,5.3vw,88px);max-width:9.5em}
 <g transform="rotate(-8 1030 270)"><path d="M846 306a186 160 0 0 1 372 0z" fill="#ff6a4d"/><path d="M908 306q12-110 124-160-150 20-186 160zM994 306q0-96 38-160 40 64 40 160zM1158 306q-16-110-126-160 152 20 186 160z" fill="#fff"/><path d="M846 306q31 20 62 0 43 20 86 0 39 20 78 0 43 20 86 0 30 20 60 0z" fill="#c9371f"/><circle cx="1032" cy="146" r="9" fill="#ffd53d"/></g>
 <g transform="translate(470 566)"><path d="M0-34 10-11 35-10 15 5 22 29 0 15-22 29-15 5-35-10-10-11z" fill="#ff7a5c" stroke="#d93a22" stroke-width="5" stroke-linejoin="round"/></g>
 </svg>
-<div class="in"><div class="txt"><h1>Del mar a tu mesa, con alegría</h1>
+<div class="in"><div class="txt"><h1><span>Del mar a tu mesa,</span> <span>con alegría</span></h1>
 <p>Ceviches, arroces y jaleas para disfrutar en familia. Pide o reserva por WhatsApp.</p>
 <div class="acc"><a class="btn" href="#carta">Pedir ahora</a><a class="btn sol" href="#reservas">Reservar mesa</a></div>
 <div class="estado" id="estado"><i></i><span></span></div></div></div>
@@ -112,7 +123,8 @@ h1{font-size:clamp(44px,5.3vw,88px);max-width:9.5em}
 #filtros [aria-pressed=true]{background:var(--tinta);color:#fff}
 #platos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:56px}
 .plato{display:grid;grid-template-columns:116px minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:16px 0;border-top:2px solid #d3eef1}
-.fot{grid-row:1/3;width:116px;height:116px;border-radius:22px;overflow:hidden}.fot img,.fot svg{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s}.plato:hover .fot>*{transform:scale(1.1)}
+#dest .cap{pointer-events:none}#dest .cap button{pointer-events:auto}
+.fot,.ver{padding:0;border:0;background:none}.ver{display:block;width:100%}.fot{grid-row:1/3;width:116px;height:116px;border-radius:22px;overflow:hidden}.fot img,.fot svg{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s}.plato:hover .fot>*{transform:scale(1.1)}
 .plato h3{font-size:20px;line-height:1.2;margin:0;align-self:end}.plato p{color:var(--gris);font-size:16px;line-height:1.4;align-self:start}
 .plato b{font:400 25px "Lilita One",Impact,sans-serif;text-align:right;color:var(--coral);white-space:nowrap}
 @media(max-width:480px){.plato{grid-template-columns:92px minmax(0,1fr) auto;gap:4px 12px}.fot{width:92px;height:92px;grid-row:1/4}.plato p{grid-column:2/4}.plato .mas,.plato .num{grid-column:2/4;justify-self:start}}
@@ -177,6 +189,15 @@ fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}legend{
 <a id="wa" class="btn" target="_blank" rel="noopener" hidden>Abrir WhatsApp</a>
 </div></form></dialog>
 
+<style>
+#det{margin:auto;width:min(520px,calc(100% - 24px));height:fit-content;max-height:calc(100dvh - 24px);border-radius:28px;overflow:auto}
+#detc>img,#detc>svg{display:block;width:100%;height:min(48vh,420px);object-fit:cover}#detc .tx{padding:20px 22px 24px;display:grid;gap:12px}#detc h2{font-size:32px}
+#detc .pie{display:flex;justify-content:space-between;align-items:center;gap:12px}#detc b{font:400 32px "Lilita One",Impact,sans-serif;color:var(--coral)}#detc .mas{min-height:50px;padding:8px 26px}
+#dcer{position:absolute;right:14px;top:14px;z-index:1;width:46px;height:46px;border:0;border-radius:50%;background:#fff;font-size:25px}
+.lin label{display:flex;align-items:center;gap:8px;grid-column:1/-1;font-size:16px}.lin select{width:auto;min-height:44px;padding:6px 10px}
+</style>
+<dialog id="det" aria-label="Detalle del plato"><button id="dcer" type="button" aria-label="Cerrar">×</button><div id="detc"></div></dialog>
+
 <style>#flota{position:fixed;right:18px;bottom:18px;z-index:6;width:60px;height:60px;border-radius:50%;background:#138a48;display:grid;place-items:center;box-shadow:0 4px 14px #063b5255}#flota:hover{background:var(--tinta)}footer .in{justify-content:flex-start!important}</style>
 <a id="flota" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4a12 11.500 0 1 1-5 21.800L4 28l2-6.500A11.800 11.500 0 0 1 16 4z" fill="#fff"/><path d="M10 13h12M10 18h8" stroke="#138a48" stroke-width="2.600" stroke-linecap="round"/></svg></a>
 
@@ -192,11 +213,12 @@ const NEGOCIO = {
   horario: { 1: null, 2: [11, 17], 3: [11, 17], 4: [11, 17], 5: [11, 18], 6: [10, 18], 0: [10, 18] }
 };
 // "foto" es opcional: pon la ruta de una imagen, por ejemplo foto: "fotos/ceviche.jpg". Sin foto sale un dibujo de bebida.
+// pica: true deja elegir el nivel de picante.
 // dest: true muestra el plato en Los favoritos de la casa.
 const CARTA = [
-  { id: "cl", cat: "Ceviches", n: "Ceviche clásico", d: "Pescado del día, limón, cebolla morada y ají limo", p: 32, t: "El más pedido", foto: "fotos/ceviche-clasico.jpg" },
-  { id: "mx", cat: "Ceviches", n: "Ceviche mixto", d: "Pescado, pulpo y langostinos, con camote y cancha", p: 38, foto: "fotos/ceviche-mixto.jpg", dest: true },
-  { id: "aa", cat: "Ceviches", n: "Ceviche al ají amarillo", d: "Crema de ají amarillo, choclo y camote", p: 36, foto: "fotos/ceviche-aji.jpg", dest: true },
+  { id: "cl", cat: "Ceviches", pica: true, n: "Ceviche clásico", d: "Pescado del día, limón, cebolla morada y ají limo", p: 32, t: "El más pedido", foto: "fotos/ceviche-clasico.jpg" },
+  { id: "mx", cat: "Ceviches", pica: true, n: "Ceviche mixto", d: "Pescado, pulpo y langostinos, con camote y cancha", p: 38, foto: "fotos/ceviche-mixto.jpg", dest: true },
+  { id: "aa", cat: "Ceviches", pica: true, n: "Ceviche al ají amarillo", d: "Crema de ají amarillo, choclo y camote", p: 36, foto: "fotos/ceviche-aji.jpg", dest: true },
   { id: "ca", cat: "Entradas", n: "Causa de langostinos", d: "Papa amarilla, palta y langostinos", p: 28, foto: "fotos/causa.jpg", dest: true },
   { id: "am", cat: "Calientes", n: "Arroz con mariscos", d: "Arroz jugoso con conchas y ají panca", p: 38, foto: "fotos/arroz-mariscos.jpg", dest: true },
   { id: "cz", cat: "Calientes", n: "Chaufa de mariscos", d: "Salteado al wok, con calamar y langostinos", p: 36, foto: "fotos/chaufa.jpg" },
@@ -212,29 +234,33 @@ const CARTA = [
 const VASO = '<svg viewBox="0 0 320 320" aria-hidden="true"><rect width="320" height="320" fill="#12c2d3"/><ellipse cx="166" cy="284" rx="92" ry="14" fill="#063b52" opacity=".18"/><path d="M92 74h136l-16 196q-2 16-18 16h-68q-16 0-18-16z" fill="#e3fafb"/><path d="M99 118h122l-13 148q-1 12-13 12h-70q-12 0-13-12z" fill="#7a1b6b"/><path d="M99 118h122l-2 22H101z" fill="#a83a97"/><path d="M166 118 200 34" stroke="#ff7a5c" stroke-width="13" stroke-linecap="round"/><g transform="translate(96 84) scale(.72)"><circle r="68" fill="#5d9b1c"/><circle r="59" fill="#f3f7c9"/><g fill="#c3e03a"><use href="#gj"/><use href="#gj" transform="rotate(60)"/><use href="#gj" transform="rotate(120)"/><use href="#gj" transform="rotate(180)"/><use href="#gj" transform="rotate(240)"/><use href="#gj" transform="rotate(300)"/></g></g></svg>';
 const foto = p => p.foto ? `<img src="${p.foto}" alt="${p.n}" loading="lazy">` : VASO;
 const $ = i => document.getElementById(i), sol = n => "S/ " + n;
-let car = {}, cat = "Todo";
+let car = {}, pic = {}, ver = "", zonaVer = "platos", cat = "Todo";
+const NIVEL = ["Sin picante", "Poco picante", "Picante", "Bien picante"];
 const campos = ["nom", "dirc", "nota"];
 try {
   const g = JSON.parse(localStorage.getItem("pedido") || "{}");
   for (const p of CARTA) if (g.car?.[p.id] > 0) car[p.id] = Math.min(99, Math.floor(g.car[p.id]));
+  for (const p of CARTA) if (NIVEL.includes(g.pic?.[p.id])) pic[p.id] = g.pic[p.id];
   campos.forEach(i => $(i).value = g[i] || "");
   const r = [...document.getElementsByName("modo")].find(x => x.value === g.modo); if (r) r.checked = true;
 } catch {}
 const modo = () => document.querySelector("[name=modo]:checked").value;
-const guardar = () => { try { localStorage.setItem("pedido", JSON.stringify({ car, modo: modo(), ...Object.fromEntries(campos.map(i => [i, $(i).value])) })); } catch {} };
+const guardar = () => { try { localStorage.setItem("pedido", JSON.stringify({ car, pic, modo: modo(), ...Object.fromEntries(campos.map(i => [i, $(i).value])) })); } catch {} };
 
 const num = p => `<span class="num"><button type="button" data-id="${p.id}" data-d="-1" aria-label="Quitar un ${p.n}">−</button><span>${car[p.id]}</span><button type="button" data-id="${p.id}" data-d="1" aria-label="Agregar un ${p.n}">+</button></span>`;
 const total = () => CARTA.reduce((s, p) => s + (car[p.id] || 0) * p.p, 0);
 
 function pintar() {
   $("filtros").innerHTML = ["Todo", ...new Set(CARTA.map(p => p.cat))].map(c => `<button type="button" data-c="${c}" aria-pressed="${c === cat}">${c}</button>`).join("");
-  $("platos").innerHTML = CARTA.filter(p => cat === "Todo" || p.cat === cat).map(p => `<article class="plato"><div class="fot">${foto(p)}</div><h3>${p.n}${p.t ? `<span class="tag">${p.t}</span>` : ""}</h3><b>${sol(p.p)}</b><p>${p.d}</p>${car[p.id] ? num(p) : `<button type="button" class="mas" data-id="${p.id}" data-d="1" aria-label="Agregar ${p.n}">Agregar</button>`}</article>`).join("");
+  $("platos").innerHTML = CARTA.filter(p => cat === "Todo" || p.cat === cat).map(p => `<article class="plato"><button type="button" class="fot" data-ver="${p.id}" aria-label="Ver ${p.n} en grande">${foto(p)}</button><h3>${p.n}${p.t ? `<span class="tag">${p.t}</span>` : ""}</h3><b>${sol(p.p)}</b><p>${p.d}</p>${car[p.id] ? num(p) : `<button type="button" class="mas" data-id="${p.id}" data-d="1" aria-label="Agregar ${p.n}">Agregar</button>`}</article>`).join("");
+  const v = CARTA.find(p => p.id === ver);
+  if (v) $("detc").innerHTML = `${foto(v)}<div class="tx"><h2>${v.n}</h2><p>${v.d}.${v.pica ? " Eliges el picante en tu pedido." : ""}</p><div class="pie"><b>${sol(v.p)}</b>${car[v.id] ? num(v) : `<button type="button" class="mas" data-id="${v.id}" data-d="1">Agregar al pedido</button>`}</div></div>`;
   const x0 = $("dest").scrollLeft;
-  $("dest").innerHTML = CARTA.filter(p => p.dest).map(p => `<article>${foto(p)}<div class="cap"><h3>${p.n}</h3><p>${p.d}</p><div class="pie"><b>${sol(p.p)}</b>${car[p.id] ? num(p) : `<button type="button" class="mas" data-id="${p.id}" data-d="1" aria-label="Agregar ${p.n}">Agregar</button>`}</div></div></article>`).join("");
+  $("dest").innerHTML = CARTA.filter(p => p.dest).map(p => `<article><button type="button" class="ver" data-ver="${p.id}" aria-label="Ver ${p.n} en grande">${foto(p)}</button><div class="cap"><h3>${p.n}</h3><p>${p.d}</p><div class="pie"><b>${sol(p.p)}</b>${car[p.id] ? num(p) : `<button type="button" class="mas" data-id="${p.id}" data-d="1" aria-label="Agregar ${p.n}">Agregar</button>`}</div></div></article>`).join("");
   $("dest").scrollLeft = x0;
   const l = CARTA.filter(p => car[p.id]);
   $("cant").textContent = l.reduce((s, p) => s + car[p.id], 0);
-  $("lineas").innerHTML = l.map(p => `<div class="lin"><div><strong>${p.n}</strong><br>${sol(p.p * car[p.id])}</div>${num(p)}</div>`).join("") || "<p>Aún no agregas platos. Elige algo de la carta y aparecerá aquí.</p>";
+  $("lineas").innerHTML = l.map(p => `<div class="lin"><div><strong>${p.n}</strong><br>${sol(p.p * car[p.id])}</div>${num(p)}${p.pica ? `<label>Picante <select data-pic="${p.id}" aria-label="Picante de ${p.n}">${NIVEL.map(x => `<option${x === (pic[p.id] || NIVEL[1]) ? " selected" : ""}>${x}</option>`).join("")}</select></label>` : ""}</div>`).join("") || "<p>Aún no agregas platos. Elige algo de la carta y aparecerá aquí.</p>";
   $("total").textContent = sol(total());
   $("datos").hidden = !l.length;
   $("ld").hidden = modo() !== "Delivery";
@@ -247,16 +273,17 @@ function mover(id, d) {
 document.addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
   if (b.dataset.d) {
-    const { id, d } = b.dataset, zona = b.closest("#lineas,#platos,#dest").id;
+    const { id, d } = b.dataset, zona = b.closest("#lineas,#platos,#dest,#detc").id;
     mover(id, +d);
     ($(zona).querySelector(`[data-id="${id}"][data-d="${d}"]`) || $(zona).querySelector(`[data-id="${id}"]`) || $("cerrar")).focus();
   }
+  if (b.dataset.ver) { ver = b.dataset.ver; zonaVer = b.closest("#dest") ? "dest" : "platos"; pintar(); $("det").showModal(); }
   if (b.dataset.c) { cat = b.dataset.c; pintar(); $("filtros").querySelector("[aria-pressed=true]").focus(); }
 });
 
 function mensaje() {
   const m = modo();
-  return [`Hola, ${NEGOCIO.nombre}. Quiero hacer este pedido:`, "", ...CARTA.filter(p => car[p.id]).map(p => `- ${car[p.id]} x ${p.n}: ${sol(p.p * car[p.id])}`), "", `*Total: ${sol(total())}*${m === "Delivery" ? " (más delivery)" : ""}`, "", `Modalidad: ${m}`, `Nombre: ${$("nom").value.trim()}`, m === "Delivery" ? `Dirección: ${$("dirc").value.trim()}` : null, $("nota").value.trim() ? `Indicaciones: ${$("nota").value.trim()}` : null].filter(x => x !== null).join("\n");
+  return [`Hola, ${NEGOCIO.nombre}. Quiero hacer este pedido:`, "", ...CARTA.filter(p => car[p.id]).map(p => `- ${car[p.id]} x ${p.n}${p.pica ? ` (${(pic[p.id] || NIVEL[1]).toLowerCase()})` : ""}: ${sol(p.p * car[p.id])}`), "", `*Total: ${sol(total())}*${m === "Delivery" ? " (más delivery)" : ""}`, "", `Modalidad: ${m}`, `Nombre: ${$("nom").value.trim()}`, m === "Delivery" ? `Dirección: ${$("dirc").value.trim()}` : null, $("nota").value.trim() ? `Indicaciones: ${$("nota").value.trim()}` : null].filter(x => x !== null).join("\n");
 }
 function valido() {
   const falta = !$("nom").value.trim() ? ["nom", "Escribe tu nombre."] : modo() === "Delivery" && !$("dirc").value.trim() ? ["dirc", "Escribe la dirección para el delivery."] : null;
@@ -274,6 +301,10 @@ $("copia").addEventListener("click", async () => {
   setTimeout(() => $("copia").textContent = "Copiar el pedido", 2500);
 });
 $("f").addEventListener("input", () => { $("wa").hidden = true; $("err").textContent = ""; $("ld").hidden = modo() !== "Delivery"; guardar(); });
+$("dcer").addEventListener("click", () => $("det").close());
+$("det").addEventListener("click", e => { if (e.target === $("det")) $("det").close(); });
+$("det").addEventListener("close", () => { const i = ver; ver = ""; $(zonaVer).querySelector(`[data-ver="${i}"]`)?.focus({ preventScroll: true }); });
+$("lineas").addEventListener("input", e => { if (e.target.dataset.pic) pic[e.target.dataset.pic] = e.target.value; });
 $("abrir").addEventListener("click", () => $("pedido").showModal());
 $("cerrar").addEventListener("click", () => $("pedido").close());
 $("pedido").addEventListener("click", e => { if (e.target === $("pedido")) $("pedido").close(); });

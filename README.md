@@ -8,6 +8,9 @@ Demo de una cevichería ficticia. El cliente ve la carta, arma su pedido y lo en
 - Carrusel de platos favoritos y carta con fotos
 - Reserva de mesa por WhatsApp, con horas según el horario del local
 - Botón de WhatsApp siempre visible
+- Vista previa con foto al compartir el enlace
+- Detalle de cada plato en grande
+- Nivel de picante por plato
 - Carta con filtro por categoría
 - Carrito con cantidades y total
 - Delivery, recojo o consumo en mesa
@@ -27,6 +30,10 @@ Abre `index.html` y busca `DATOS DEL NEGOCIO`:
 2. Escribe el número en `whatsapp`, con código de país y sin `+`. Si queda vacío, WhatsApp deja elegir el contacto.
 3. Reemplaza los platos y precios de `CARTA`. Los que tienen `dest: true` salen en "Los favoritos de la casa".
 4. Cambia las fotos de la carpeta `fotos` por las del negocio. Cada plato indica la suya, por ejemplo `foto: "fotos/ceviche.jpg"`. Usa fotos verticales de unos 720 x 800 px.
+
+Agrega `pica: true` a los platos donde el cliente elige el picante.
+
+Para la vista previa, cambia las etiquetas `og:` del inicio (título, descripción y dirección) y reemplaza `fotos/portada.jpg` por una imagen de 1200 x 630 px.
 
 Cambia también en el HTML el `<title>`, la descripción `claude:search`, los textos de portada, "Sabor de playa" y pie de página, y quita la franja "Demo". Los colores están en `:root`.
 
