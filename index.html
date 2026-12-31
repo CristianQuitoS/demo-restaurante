@@ -43,7 +43,7 @@ a{color:inherit}button,input,textarea,select{font:inherit;color:inherit}button{c
 </defs></svg>
 
 <style>
-.demo{background:var(--tinta);color:#fff;font-size:14px;text-align:center;padding:7px 16px}
+.demo a{font-weight:600}.demo{background:var(--tinta);color:#fff;font-size:14px;text-align:center;padding:7px 16px}
 nav{position:sticky;top:0;z-index:5;background:#fff;padding:10px max(5vw,16px)}
 nav .in{display:flex;align-items:center;gap:22px}
 .logo{font-size:27px;text-decoration:none}nav .logo{margin-right:auto;color:#00708c}
@@ -61,12 +61,13 @@ h1{font-size:clamp(44px,5.3vw,88px);max-width:9.5em}
 .acc{display:flex;flex-wrap:wrap;gap:12px}
 .estado{display:inline-flex;align-items:center;gap:9px;margin-top:20px;font-weight:600;background:#fff;border-radius:999px;padding:6px 16px}
 .estado i{width:12px;height:12px;border-radius:50%;background:#1f8a3b;flex:none}.estado.no i{background:var(--coral)}
+.estado.pin{margin-top:10px}.pin svg{flex:none}
 .m1{animation:m 7s ease-in-out infinite alternate}.m2{animation:m 9s ease-in-out infinite alternate-reverse}.bo{animation:b 5s ease-in-out infinite alternate}
 @keyframes m{from{transform:translateX(-26px)}to{transform:translateX(26px)}}@keyframes b{from{transform:translateY(-4px)}to{transform:translateY(5px)}}
 @media(max-width:760px){.hero{height:auto;display:block;padding:0}.hero .in{padding:24px max(5vw,16px) 34px}.hero .txt{max-width:none}.hero{display:flex;flex-direction:column}.hero .in{order:0}.hero>svg{order:1;position:static;display:block;height:330px}.plato3{right:50%;transform:translateX(50%);bottom:-64px;width:min(86vw,440px)}}
 </style>
-<div class="demo">Demo: el negocio, los precios y los datos son ficticios. Fotos referenciales.</div>
-<nav><div class="in"><a class="logo" href="#inicio" data-n="nombre">El Pregón</a><a href="#platosd">Platos</a><a href="#carta">Carta</a><a href="#reservas">Reservas</a><a href="#visitanos">Visítanos</a><button class="btn" id="abrir" type="button">Mi pedido (<span id="cant">0</span>)</button></div></nav>
+<div class="demo">Demo: el negocio, los precios y los datos son ficticios. Fotos referenciales. <a href="panel.html">Ver el panel del dueño</a></div>
+<nav><div class="in"><a class="logo" href="#inicio" data-n="nombre">El Pregón</a><a href="#platosd">Platos</a><a href="#carta">Carta</a><a href="#reservas">Reservas</a><a href="#visitanos">Ubicación</a><button class="btn" id="abrir" type="button">Mi pedido (<span id="cant">0</span>)</button></div></nav>
 
 <header class="hero" id="inicio">
 <svg viewBox="0 0 1200 620" preserveAspectRatio="xMaxYMax slice" role="img" aria-label="Playa soleada con un bote de pescador, una sombrilla y un plato de ceviche">
@@ -87,7 +88,7 @@ h1{font-size:clamp(44px,5.3vw,88px);max-width:9.5em}
 <div class="in"><div class="txt"><h1><span>Del mar a tu mesa,</span> <span>con alegría</span></h1>
 <p>Ceviches, arroces y jaleas para disfrutar en familia. Pide o reserva por WhatsApp.</p>
 <div class="acc"><a class="btn" href="#carta">Pedir ahora</a><a class="btn sol" href="#reservas">Reservar mesa</a></div>
-<div class="estado" id="estado"><i></i><span></span></div></div></div>
+<div class="estado" id="estado"><i></i><span></span></div><br><a class="estado pin" href="#visitanos"><svg width="18" height="22" viewBox="0 0 18 22" aria-hidden="true"><path d="M9 0a9 9 0 0 1 9 9c0 6-9 13-9 13S0 15 0 9a9 9 0 0 1 9-9z" fill="#d93a22"/><circle cx="9" cy="9" r="3.500" fill="#fff"/></svg><span id="refe"></span></a></div></div>
 <div class="plato3" id="plato3"><img src="fotos/plato.webp" width="1100" height="525" alt="Ceviche con camote, choclo, cancha y chicharrón en un plato azul"></div>
 </header>
 
@@ -150,15 +151,20 @@ input:not([type=radio]),textarea,select{width:100%;min-height:48px;padding:10px 
 
 <style>
 #visitanos .in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}#visitanos h2{grid-column:1/-1}
-#visitanos h3{margin:0 0 6px;font-size:20px}#visitanos .btn{margin-top:14px}
+.mapa{grid-column:span 2;position:relative;min-height:380px;border-radius:28px;overflow:hidden;background:var(--espuma)}.mapa iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.sinm{position:absolute;inset:0;display:grid;place-items:center;padding:30px;text-align:center}
+.lug{align-self:center;display:grid;gap:10px}.lug img{width:100%;border-radius:22px}.ref{font:400 27px/1.2 "Lilita One",Impact,sans-serif}.btn.cl{background:var(--espuma);color:var(--tinta)}.btn.cl:hover{background:var(--sol)}
+#visitanos h3{margin:0 0 6px;font-size:20px}
 #horas{display:grid;grid-template-columns:auto auto;gap:2px 20px;justify-content:start;margin:0}#horas dd{margin:0;font-weight:600}
-@media(max-width:760px){#visitanos .in{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){#visitanos .in{grid-template-columns:minmax(0,1fr)}.mapa{grid-column:auto;min-height:300px}}
 footer{background:var(--mar);padding:30px max(5vw,16px)}footer .in{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center}
 </style>
-<section class="band" id="visitanos"><div class="in"><h2>Visítanos</h2>
-<div><h3>Dónde estamos</h3><p id="dir"></p><a class="btn" id="mapa" href="#">Abrir en Google Maps</a></div>
+<section class="band" id="visitanos"><div class="in"><h2>Cómo llegar</h2>
+<div class="mapa"><div class="sinm">Si el mapa no carga aquí, ábrelo con el botón Cómo llegar.</div><iframe id="mapaf" title="Mapa de la ubicación" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+<div class="lug"><img id="fach" alt="Entrada del local" hidden><p class="ref" id="refe2"></p><p id="dir"></p>
+<div class="acc"><a class="btn" id="mapa" target="_blank" rel="noopener">Cómo llegar</a><a class="btn cl" id="waze" target="_blank" rel="noopener">Abrir en Waze</a><button class="btn cl" id="cdir" type="button">Copiar dirección</button></div></div>
 <div><h3>Horario</h3><dl id="horas"></dl></div>
-<div><h3>Cómo pagar</h3><p id="pagos"></p><p style="margin-top:12px">El costo del delivery se confirma por WhatsApp según tu zona.</p></div>
+<div><h3>Delivery</h3><p id="deli"></p></div>
+<div><h3>Cómo pagar</h3><p id="pagos"></p></div>
 </div></section>
 <svg class="ola" viewBox="0 0 1200 54" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30q75-34 150 0t150 0 150 0 150 0 150 0 150 0 150 0 150 0v30H0z" fill="#12c2d3"/></svg>
 <footer><div class="in"><span class="logo" data-n="nombre">El Pregón</span><span>Ceviches y mariscos</span></div></footer>
@@ -198,38 +204,21 @@ fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}legend{
 </style>
 <dialog id="det" aria-label="Detalle del plato"><button id="dcer" type="button" aria-label="Cerrar">×</button><div id="detc"></div></dialog>
 
-<style>#flota{position:fixed;right:18px;bottom:18px;z-index:6;width:60px;height:60px;border-radius:50%;background:#138a48;display:grid;place-items:center;box-shadow:0 4px 14px #063b5255}#flota:hover{background:var(--tinta)}footer .in{justify-content:flex-start!important}</style>
-<a id="flota" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4a12 11.500 0 1 1-5 21.800L4 28l2-6.500A11.800 11.500 0 0 1 16 4z" fill="#fff"/><path d="M10 13h12M10 18h8" stroke="#138a48" stroke-width="2.600" stroke-linecap="round"/></svg></a>
+<style>
+#flota{position:fixed;right:18px;bottom:18px;z-index:6;min-height:58px;padding:0 20px;border:0;border-radius:999px;background:#0f7a40;color:#fff;font-weight:800;box-shadow:0 4px 14px #063b5255;display:flex;align-items:center;gap:9px}#flota:hover{background:var(--tinta)}footer .in{justify-content:flex-start!important;padding-bottom:60px}
+#asis{position:fixed;right:18px;bottom:18px;z-index:7;width:min(380px,calc(100vw - 24px));height:min(560px,calc(100dvh - 36px));background:#fff;border-radius:26px;box-shadow:0 18px 50px #063b5266;display:flex;flex-direction:column;overflow:hidden}
+#asis header{background:var(--mar);padding:12px 12px 12px 20px;display:flex;justify-content:space-between;align-items:center}#asis header b{font:400 23px "Lilita One",Impact,sans-serif;display:block}#asis header small{font-size:14px}#asis header button{width:44px;height:44px;border:0;border-radius:50%;background:#fff;font-size:24px}
+#hilo{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}#hilo>div{max-width:88%;padding:10px 14px;border-radius:18px;font-size:16px;line-height:1.45;white-space:pre-line;overflow-wrap:anywhere}#hilo .a{background:var(--espuma);align-self:flex-start}#hilo .u{background:var(--tinta);color:#fff;align-self:flex-end}
+.op{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}.op a,.op button,#chips button{min-height:44px;padding:7px 14px;border:0;border-radius:999px;background:var(--sol);font-weight:600;font-size:15px;text-decoration:none;display:inline-flex;align-items:center}
+#chips{display:flex;gap:7px;overflow-x:auto;padding:4px 16px 10px;scrollbar-width:none}#chips button{flex:none;background:#fff;border:2px solid var(--mar)}
+#af{display:flex;gap:8px;padding:0 14px 14px}#af button{min-width:84px;border:0;border-radius:12px;background:var(--coral);color:#fff;font-weight:800}
+</style>
+<button id="flota" type="button"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4a12 11.500 0 1 1-5 21.800L4 28l2-6.500A11.800 11.500 0 0 1 16 4z" fill="#fff"/><path d="M10 13h12M10 18h8" stroke="#0f7a40" stroke-width="2.600" stroke-linecap="round"/></svg>¿Dudas?</button>
+<section id="asis" aria-label="Asistente" hidden><header><div><b>¿Te ayudo?</b><small>Asistente automático</small></div><button id="ax" type="button" aria-label="Cerrar asistente">×</button></header><div id="hilo" aria-live="polite"></div><div id="chips"></div><form id="af"><input id="aq" placeholder="Escribe tu pregunta" aria-label="Escribe tu pregunta" autocomplete="off" maxlength="200"><button type="submit">Enviar</button></form></section>
 
+<script src="datos.js"></script>
 <script>
 {
-// ===== DATOS DEL NEGOCIO: cambia solo esta parte para cada cliente =====
-const NEGOCIO = {
-  nombre: "El Pregón",
-  whatsapp: "",            // Con código de país y sin "+": 519XXXXXXXX. Vacío = WhatsApp deja elegir el contacto (demo).
-  direccion: "Av. Ejemplo 123, Lima",
-  pagos: "Yape, Plin, efectivo y tarjeta en el local.",
-  // 0 = domingo ... 6 = sábado. [abre, cierra] en hora de Lima, o null si no atiende.
-  horario: { 1: null, 2: [11, 17], 3: [11, 17], 4: [11, 17], 5: [11, 18], 6: [10, 18], 0: [10, 18] }
-};
-// "foto" es opcional: pon la ruta de una imagen, por ejemplo foto: "fotos/ceviche.jpg". Sin foto sale un dibujo de bebida.
-// pica: true deja elegir el nivel de picante.
-// dest: true muestra el plato en Los favoritos de la casa.
-const CARTA = [
-  { id: "cl", cat: "Ceviches", pica: true, n: "Ceviche clásico", d: "Pescado del día, limón, cebolla morada y ají limo", p: 32, t: "El más pedido", foto: "fotos/ceviche-clasico.jpg" },
-  { id: "mx", cat: "Ceviches", pica: true, n: "Ceviche mixto", d: "Pescado, pulpo y langostinos, con camote y cancha", p: 38, foto: "fotos/ceviche-mixto.jpg", dest: true },
-  { id: "aa", cat: "Ceviches", pica: true, n: "Ceviche al ají amarillo", d: "Crema de ají amarillo, choclo y camote", p: 36, foto: "fotos/ceviche-aji.jpg", dest: true },
-  { id: "ca", cat: "Entradas", n: "Causa de langostinos", d: "Papa amarilla, palta y langostinos", p: 28, foto: "fotos/causa.jpg", dest: true },
-  { id: "am", cat: "Calientes", n: "Arroz con mariscos", d: "Arroz jugoso con conchas y ají panca", p: 38, foto: "fotos/arroz-mariscos.jpg", dest: true },
-  { id: "cz", cat: "Calientes", n: "Chaufa de mariscos", d: "Salteado al wok, con calamar y langostinos", p: 36, foto: "fotos/chaufa.jpg" },
-  { id: "ja", cat: "Calientes", n: "Jalea mixta", d: "Pescado y mariscos crocantes, con yuca", p: 45, t: "Para compartir", foto: "fotos/jalea.jpg", dest: true },
-  { id: "ch", cat: "Calientes", n: "Chicharrón de pescado", d: "Con yuca frita y salsa criolla", p: 34, foto: "fotos/chicharron.jpg" },
-  { id: "pa", cat: "Calientes", n: "Parihuela", d: "Sopa concentrada de pescado y mariscos", p: 42, foto: "fotos/parihuela.jpg" },
-  { id: "cm", cat: "Bebidas", n: "Jarra de chicha morada", d: "Hecha en casa, 1 litro", p: 15 },
-  { id: "mr", cat: "Bebidas", n: "Refresco de maracuyá", d: "Bien helado, vaso grande", p: 12, foto: "fotos/maracuya.jpg" },
-  { id: "du", cat: "Combos", n: "Dúo marino", d: "Ceviche con chicharrón y jarra de chicha", p: 69, t: "Para dos", foto: "fotos/duo.jpg" }
-];
-// ===== FIN DE LOS DATOS =====
 
 const VASO = '<svg viewBox="0 0 320 320" aria-hidden="true"><rect width="320" height="320" fill="#12c2d3"/><ellipse cx="166" cy="284" rx="92" ry="14" fill="#063b52" opacity=".18"/><path d="M92 74h136l-16 196q-2 16-18 16h-68q-16 0-18-16z" fill="#e3fafb"/><path d="M99 118h122l-13 148q-1 12-13 12h-70q-12 0-13-12z" fill="#7a1b6b"/><path d="M99 118h122l-2 22H101z" fill="#a83a97"/><path d="M166 118 200 34" stroke="#ff7a5c" stroke-width="13" stroke-linecap="round"/><g transform="translate(96 84) scale(.72)"><circle r="68" fill="#5d9b1c"/><circle r="59" fill="#f3f7c9"/><g fill="#c3e03a"><use href="#gj"/><use href="#gj" transform="rotate(60)"/><use href="#gj" transform="rotate(120)"/><use href="#gj" transform="rotate(180)"/><use href="#gj" transform="rotate(240)"/><use href="#gj" transform="rotate(300)"/></g></g></svg>';
 const foto = p => p.foto ? `<img src="${p.foto}" alt="${p.n}" loading="lazy">` : VASO;
@@ -293,6 +282,7 @@ function valido() {
 $("f").addEventListener("submit", e => {
   e.preventDefault(); if (!valido()) return;
   const a = $("wa"); a.href = `https://wa.me/${NEGOCIO.whatsapp}?text=${encodeURIComponent(mensaje())}`;
+  anota("pedidos", { modo: modo(), items: CARTA.filter(p => car[p.id]).map(p => [p.id, car[p.id]]), total: total(), e: "Por confirmar" });
   a.hidden = false; a.click(); // si el navegador lo bloquea, queda el botón visible
 });
 $("copia").addEventListener("click", async () => {
@@ -311,7 +301,15 @@ $("pedido").addEventListener("click", e => { if (e.target === $("pedido")) $("pe
 
 document.querySelectorAll("[data-n]").forEach(e => e.textContent = NEGOCIO[e.dataset.n]);
 $("dir").textContent = NEGOCIO.direccion; $("pagos").textContent = NEGOCIO.pagos;
-$("mapa").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(NEGOCIO.direccion);
+$("refe").textContent = $("refe2").textContent = NEGOCIO.referencia; $("deli").textContent = NEGOCIO.delivery;
+if (NEGOCIO.fachada) { $("fach").src = NEGOCIO.fachada; $("fach").hidden = false; }
+$("mapaf").src = `https://www.google.com/maps?q=${NEGOCIO.mapa}&z=16&hl=es&output=embed`;
+$("mapa").href = "https://www.google.com/maps/dir/?api=1&destination=" + NEGOCIO.mapa;
+$("waze").href = `https://waze.com/ul?ll=${NEGOCIO.mapa}&navigate=yes`;
+$("cdir").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(`${NEGOCIO.nombre}\n${NEGOCIO.direccion}\n${NEGOCIO.referencia}\n${$("mapa").href}`); $("cdir").textContent = "Dirección copiada"; } catch { $("cdir").textContent = "No se pudo copiar"; }
+  setTimeout(() => $("cdir").textContent = "Copiar dirección", 2500);
+});
 const DIAS = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"], hr = h => `${h % 12 || 12} ${h < 12 ? "a. m." : "p. m."}`;
 $("horas").innerHTML = [1, 2, 3, 4, 5, 6, 0].map(d => `<dt>${DIAS[d]}</dt><dd>${NEGOCIO.horario[d] ? NEGOCIO.horario[d].map(hr).join(" – ") : "Cerrado"}</dd>`).join("");
 function estado() {
@@ -335,7 +333,49 @@ if (!matchMedia("(prefers-reduced-motion:reduce)").matches) {
   };
   addEventListener("scroll", () => { if (!pend) { pend = true; requestAnimationFrame(mueve); } }, { passive: true }); mueve();
 }
-$("flota").href = `https://wa.me/${NEGOCIO.whatsapp}?text=${encodeURIComponent(`Hola, ${NEGOCIO.nombre}. Quisiera hacer una consulta.`)}`;
+// Asistente: responde con los datos de datos.js, sin costo ni servicios externos
+const sinTilde = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const wa = t => `https://wa.me/${NEGOCIO.whatsapp}?text=${encodeURIComponent(t)}`;
+const persona = q => ["Hablar con una persona", wa(`Hola, ${NEGOCIO.nombre}. ${q || "Quisiera hacer una consulta."}`)];
+const irA = i => () => { cierra(); $(i).scrollIntoView(); };
+function responde(q) {
+  const t = sinTilde(q), hay = r => new RegExp(r).test(t);
+  if (hay("alerg|gluten|celiac|embaraz|intoleran|diabet")) return ["Eso es importante y prefiero no responderlo yo. Consúltalo directamente con el restaurante antes de pedir.", [persona(q)]];
+  if (hay("persona|humano|asesor|llamar|telefono|reclamo|queja|mi pedido")) return ["Claro, te paso con el restaurante por WhatsApp.", [persona(q)]];
+  const extra = NEGOCIO.preguntas.find(([k]) => hay(k)); if (extra) return [extra[1], [persona(q)]];
+  if (hay("hora|abre|abiert|cierra|cerrad|atiend|domingo|lunes|feriado")) return [`${$("estado").querySelector("span").textContent}\n\n` + [1, 2, 3, 4, 5, 6, 0].map(d => `${DIAS[d]}: ${NEGOCIO.horario[d] ? NEGOCIO.horario[d].map(hr).join(" a ") : "cerrado"}`).join("\n") + (hay("feriado") ? "\n\nEn feriados puede cambiar: confírmalo con el restaurante." : ""), hay("feriado") ? [persona(q)] : [["Reservar", irA("reservas")]]];
+  if (hay("donde|ubica|direcc|llegar|mapa|local|referencia|queda")) return [`${NEGOCIO.referencia}.\n${NEGOCIO.direccion}`, [["Cómo llegar", $("mapa").href], ["Waze", $("waze").href]]];
+  if (hay("delivery|reparto|envio|llevan|domicilio|costo de env")) return [NEGOCIO.delivery, [["Ver la carta", irA("carta")]]];
+  if (hay("pag|yape|plin|tarjeta|efectivo|visa")) return [`Aceptamos ${NEGOCIO.pagos[0].toLowerCase() === "y" || NEGOCIO.pagos[0] === "P" ? NEGOCIO.pagos : NEGOCIO.pagos.toLowerCase()}`, []];
+  if (hay("reserv|mesa")) return ["Puedes separar tu mesa en un minuto. Elige fecha, hora y personas.", [["Reservar", irA("reservas")]]];
+  if (hay("recomiend|recomend|favorit|mejor|rico")) return ["Estos son los favoritos de la casa:", CARTA.filter(p => p.dest).slice(0, 4).map(p => [`${p.n}, ${sol(p.p)}`, () => abre(p.id)])];
+  const pal = t.split(/[^a-z]+/).filter(x => x.length > 3 && !["para", "como", "tienen", "cuanto", "cuesta", "precio", "quiero", "carta"].includes(x)).map(x => x.replace(/s$/, ""));
+  const pun = CARTA.map(p => [p, pal.filter(x => sinTilde(`${p.n} ${p.cat}`).includes(x)).length]).filter(x => x[1]), top = Math.max(0, ...pun.map(x => x[1])), pl = pun.filter(x => x[1] === top).map(x => x[0]).slice(0, 5);
+  if (pl.length === 1) return [`${pl[0].n}: ${sol(pl[0].p)}\n${pl[0].d}.`, [["Ver y agregar", () => abre(pl[0].id)]]];
+  if (pl.length) return ["Tenemos estos:", pl.map(p => [`${p.n}, ${sol(p.p)}`, () => abre(p.id)])];
+  if (pal.length && hay("venden|tienen|hay |sirven")) return ["No encuentro eso en la carta. Te dejo lo que sí tenemos, o puedes consultarlo con el restaurante.", [["Ver la carta", irA("carta")], persona(q)]];
+  if (hay("carta|menu|precio|plato|cuesta|venden|pedir|pedido|picant")) return [hay("picant") ? "En los ceviches eliges el nivel, desde sin picante hasta bien picante." : `Tenemos ${[...new Set(CARTA.map(p => p.cat.toLowerCase()))].join(", ")}. Los precios van de ${sol(Math.min(...CARTA.map(p => p.p)))} a ${sol(Math.max(...CARTA.map(p => p.p)))}.`, [["Ver la carta", irA("carta")]]];
+  if (/^(hola|buen|gracias|ok)/.test(t)) return ["¡Hola! Pregúntame por el horario, cómo llegar, el delivery, los pagos o algún plato.", []];
+  return ["No tengo ese dato. El restaurante te lo puede responder por WhatsApp.", [persona(q)]];
+}
+const abre = id => { cierra(); ver = id; zonaVer = "platos"; pintar(); $("det").showModal(); };
+function burbuja(c, t, ops = []) {
+  const d = document.createElement("div"); d.className = c; d.textContent = t;
+  if (ops.length) { const o = document.createElement("div"); o.className = "op"; for (const [n, x] of ops) { const b = document.createElement(typeof x === "string" ? "a" : "button"); b.textContent = n; if (typeof x === "string") { b.href = x; b.target = "_blank"; b.rel = "noopener"; } else { b.type = "button"; b.addEventListener("click", x); } o.append(b); } d.append(o); }
+  $("hilo").append(d); $("hilo").scrollTop = d.offsetTop - $("hilo").offsetTop - 60;
+}
+const pregunta = q => { burbuja("u", q); burbuja("a", ...responde(q)); };
+const cierra = () => { $("asis").hidden = true; $("flota").hidden = false; };
+$("chips").innerHTML = ["¿Dónde queda?", "¿A qué hora abren?", "¿Hacen delivery?", "¿Qué me recomiendas?", "¿Cómo puedo pagar?", "Hablar con una persona"].map(x => `<button type="button">${x}</button>`).join("");
+$("chips").addEventListener("click", e => { if (e.target.closest("button")) pregunta(e.target.textContent); });
+$("flota").addEventListener("click", () => { $("asis").hidden = false; $("flota").hidden = true; if (!$("hilo").children.length) burbuja("a", `¡Hola! Soy el asistente de ${NEGOCIO.nombre}. ¿Qué quieres saber?`); $("aq").focus(); });
+$("ax").addEventListener("click", () => { cierra(); $("flota").focus(); });
+$("asis").addEventListener("keydown", e => { if (e.key === "Escape") { cierra(); $("flota").focus(); } });
+$("af").addEventListener("submit", e => { e.preventDefault(); const q = $("aq").value.trim(); if (q) { $("aq").value = ""; pregunta(q); } });
+
+// Registro para el panel. En esta demo queda solo en este navegador y sin datos personales.
+function anota(tipo, x) { try { const k = "reg_" + tipo, a = JSON.parse(localStorage.getItem(k) || "[]"); a.push({ f: Date.now(), ...x }); localStorage.setItem(k, JSON.stringify(a.slice(-300))); } catch {} }
+try { if (!sessionStorage.getItem("visto")) { sessionStorage.setItem("visto", "1"); anota("visitas", {}); } } catch {}
 
 // Reservas: ofrece horas dentro del horario, hasta una hora antes del cierre
 const lima = () => new Date(Date.now() - 5 * 36e5), hoyISO = () => lima().toISOString().slice(0, 10); // fecha de Lima
@@ -356,7 +396,7 @@ $("rf").addEventListener("submit", e => {
   $("rerr").textContent = falta ? falta[1] : ""; if (falta) return $(falta[0]).focus();
   const [y, m, d] = $("rfec").value.split("-"), n = $("rper").value;
   const t = [`Hola, ${NEGOCIO.nombre}. Quiero reservar una mesa:`, "", `Fecha: ${DIAS[diaDe($("rfec").value)]} ${d}/${m}/${y}`, `Hora: ${$("rhor").value}`, `Personas: ${n}`, `Nombre: ${$("rnom").value.trim()}`, "", "¿Me confirman la disponibilidad?"].join("\n");
-  $("rwa").href = `https://wa.me/${NEGOCIO.whatsapp}?text=${encodeURIComponent(t)}`; $("rwa").hidden = false; $("rwa").click();
+  $("rwa").href = `https://wa.me/${NEGOCIO.whatsapp}?text=${encodeURIComponent(t)}`; $("rwa").hidden = false; anota("reservas", { n: +n }); $("rwa").click();
 });
 estado(); setInterval(estado, 60000); pintar();
 }

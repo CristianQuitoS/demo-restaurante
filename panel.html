@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Panel de El Pregón</title>
+<meta name="claude:search" content="Panel de demostración para el dueño de un restaurante ficticio. Muestra visitas, pedidos, reservas y ventas confirmadas de los últimos 7 o 30 días, los platos más pedidos y la lista de pedidos. Usa datos de ejemplo. Estilo claro en turquesa y azul marino.">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--mar:#12c2d3;--dato:#00708c;--tinta:#063b52;--espuma:#e3fafb;--sol:#ffd53d;--gris:#3f6373;--linea:#cfe6ea}
+*{box-sizing:border-box;min-width:0}body{margin:0;color-scheme:light;background:#fff;color:var(--tinta);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Lilita One",Impact,sans-serif;font-weight:400;line-height:1.1;margin:0}h1{font-size:clamp(32px,5vw,46px)}h2{font-size:25px}p{margin:0}
+.w{max-width:1180px;margin:auto;padding:0 max(3vw,16px)}button,select{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--tinta);outline-offset:2px}
+.aviso{background:var(--tinta);color:#fff;font-size:15px;padding:9px 0}.aviso a{color:#fff;font-weight:600}
+.cab{background:var(--mar);padding:26px 0}.cab .w{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:end}
+.seg{display:flex;gap:6px}.seg button,.acc{min-height:44px;padding:8px 16px;border:0;border-radius:999px;background:#fff;font-weight:600}.seg [aria-pressed=true]{background:var(--tinta);color:#fff}.acc{background:var(--sol)}
+#k{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding-block:30px;border-bottom:2px solid var(--linea)}#k p:first-child{font-weight:600}#k strong{display:block;font-size:clamp(32px,4.4vw,48px);font-weight:800;line-height:1.1;white-space:nowrap}#k small{font-size:15px;color:var(--gris)}
+.dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;padding-block:32px}
+.gr{position:relative;height:190px;margin-top:22px;border-bottom:1px solid var(--gris);background:linear-gradient(var(--linea),var(--linea)) 0 0/100% 1px no-repeat;display:flex;gap:2px;align-items:flex-end}
+.gr .mx{position:absolute;top:-21px;left:0;font-size:13px;color:var(--gris)}.gr button{flex:1;height:100%;border:0;padding:0;background:none;display:flex;align-items:flex-end;justify-content:center}.gr i{display:block;width:100%;max-width:26px;background:var(--dato);border-radius:4px 4px 0 0}.gr button:hover,.gr button:focus-visible{background:var(--espuma)}
+.ej{display:flex;justify-content:space-between;font-size:13px;color:var(--gris);margin-top:5px}.lee{min-height:24px;font-weight:600;font-size:15px;margin-top:4px}
+.hb{display:grid;grid-template-columns:minmax(0,10.500em) minmax(0,1fr) 2.500em;gap:9px 12px;align-items:center;margin-top:16px}.hb i{display:block;height:18px;background:var(--dato);border-radius:0 4px 4px 0}.hb b{text-align:right}
+table{width:100%;border-collapse:collapse;margin-top:12px}th{text-align:left;font-size:14px;color:var(--gris)}th,td{padding:10px 12px 10px 0;border-bottom:1px solid var(--linea);vertical-align:top}td.n,th.n{text-align:right;white-space:nowrap}select{min-height:44px;border:2px solid #7fa9b5;border-radius:10px;background:#fff;padding:4px 8px;font-size:16px}.tuyo{background:var(--sol);border-radius:6px;padding:1px 7px;font-size:13px;font-weight:600}
+details{margin-top:14px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}.nota{color:var(--gris);font-size:15px;padding-block:22px 44px;max-width:72ch}
+@media(max-width:760px){#k{grid-template-columns:repeat(2,minmax(0,1fr))}.dos{grid-template-columns:minmax(0,1fr)}#ped thead{display:none}#ped tr{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:10px 0;border-bottom:1px solid var(--linea)}#ped td{border:0;padding:3px 0}#ped td:nth-child(1),#ped td:nth-child(2){grid-column:1/-1}#ped td:nth-child(3){order:2;font-weight:800;font-size:19px}}
+</style>
+</head>
+<body>
+<div class="aviso"><div class="w">Panel de demostración con datos de ejemplo, más los pedidos que hagas en este navegador. <a href="index.html">Volver a la página</a></div></div>
+<header class="cab"><div class="w"><h1>Cómo va tu página</h1><div style="display:flex;flex-wrap:wrap;gap:10px"><div class="seg" id="seg" role="group" aria-label="Periodo"><button type="button" data-n="7">7 días</button><button type="button" data-n="30">30 días</button></div><button class="acc" id="res" type="button">Copiar resumen</button></div></div></header>
+<main class="w">
+<section id="k" aria-label="Resumen"></section>
+<section class="dos"><div><h2>Visitas por día</h2><div class="gr" id="g1"></div><div class="ej" id="e1"></div><p class="lee" id="l1"></p></div><div><h2>Pedidos por día</h2><div class="gr" id="g2"></div><div class="ej" id="e2"></div><p class="lee" id="l2"></p></div></section>
+<section class="dos" style="padding-top:0"><div><h2>Platos más pedidos</h2><div class="hb" id="pl"></div></div><div><h2>Cómo piden</h2><div class="hb" id="mo"></div><details><summary>Ver las cifras por día</summary><table><thead><tr><th>Día</th><th class="n">Visitas</th><th class="n">Pedidos</th></tr></thead><tbody id="tb"></tbody></table></details></div></section>
+<section><h2>Últimos pedidos</h2><table id="ped"><thead><tr><th>Fecha</th><th>Pedido</th><th class="n">Total</th><th>Estado</th></tr></thead><tbody id="lp"></tbody></table></section>
+<p class="nota">Un pedido se cuenta cuando el cliente toca "Enviar por WhatsApp". Como puede arrepentirse antes de mandarlo, solo suman a las ventas los que el restaurante marca como confirmados. La versión para clientes guarda todo en una base de datos y pide contraseña.</p>
+</main>
+<script src="datos.js"></script>
+<script>
+{
+const $ = i => document.getElementById(i), DIA = 864e5, P = Object.fromEntries(CARTA.map(p => [p.id, p]));
+const lee = k => { try { return JSON.parse(localStorage.getItem("reg_" + k) || "[]"); } catch { return []; } };
+const dia = f => Math.floor((f - 5 * 36e5) / DIA), hoy = dia(Date.now()); // días en hora de Lima
+const fecha = d => new Intl.DateTimeFormat("es-PE", { day: "numeric", month: "short", timeZone: "UTC" }).format(d * DIA), sol = n => "S/ " + n.toLocaleString("es-PE");
+// Datos de ejemplo: los mismos cada vez que se abre en el día
+let sem = 41; const az = () => (sem = sem * 16807 % 2147483647) / 2147483647;
+const peso = CARTA.flatMap(p => Array(({ cl: 9, mx: 7, ja: 6, am: 5, cm: 6, du: 4, ch: 4 })[p.id] || 2).fill(p.id));
+const vis = {}, peds = [], ress = {};
+for (let d = hoy - 60; d < hoy; d++) {
+  const s = new Date(d * DIA).getUTCDay(), finde = s === 0 || s === 6 ? 1.9 : s === 5 ? 1.35 : 1, sube = 1 + (d - hoy + 60) / 130, abre = NEGOCIO.horario[s];
+  vis[d] = Math.round((abre ? 26 : 11) * finde * sube * (.8 + az() * .4));
+  const n = abre ? Math.round(vis[d] * (.09 + az() * .06)) : 0; ress[d] = abre ? Math.round(az() * 2 * finde) : 0;
+  for (let i = 0; i < n; i++) { const it = {}; for (let j = 0, m = 1 + Math.floor(az() * 3); j < m; j++) { const x = peso[Math.floor(az() * peso.length)]; it[x] = (it[x] || 0) + 1; } const items = Object.entries(it); peds.push({ f: d * DIA + (16 + az() * 6) * 36e5, modo: az() < .52 ? "Delivery" : az() < .75 ? "Recojo en local" : "En mesa", items, total: items.reduce((a, [k, c]) => a + P[k].p * c, 0), e: az() < .9 ? "Confirmado" : "Cancelado" }); }
+}
+const mios = lee("pedidos").filter(p => Array.isArray(p.items)).map((p, i) => ({ ...p, items: p.items.filter(([k]) => P[k]), mio: i }));
+peds.push(...mios); peds.sort((a, b) => b.f - a.f);
+for (const v of lee("visitas")) vis[dia(v.f)] = (vis[dia(v.f)] || 0) + 1;
+for (const v of lee("reservas")) ress[dia(v.f)] = (ress[dia(v.f)] || 0) + 1;
+
+let n = 30, texto = "";
+const suma = (o, a, b) => { let t = 0; for (let d = a; d <= b; d++) t += o[d] || 0; return t; };
+function barras(id, dat, uno, varios) {
+  const mx = Math.max(1, ...dat.map(x => x[1])), pic = dat.reduce((a, b) => b[1] > a[1] ? b : a), di = ([d, v]) => `${fecha(d)}: ${v} ${v === 1 ? uno : varios}`;
+  $("g" + id).innerHTML = `<span class="mx">${mx}</span>` + dat.map((x, i) => `<button type="button" data-i="${i}" aria-label="${di(x)}"><i style="height:${x[1] / mx * 100}%"></i></button>`).join("");
+  $("e" + id).innerHTML = [dat[0], dat[dat.length >> 1], dat.at(-1)].map(x => `<span>${fecha(x[0])}</span>`).join("");
+  const base = "Mejor día, " + di(pic); $("l" + id).textContent = base;
+  $("g" + id).onmouseover = $("g" + id).onfocusin = $("g" + id).onclick = e => { const b = e.target.closest("button"); if (b) $("l" + id).textContent = di(dat[b.dataset.i]); };
+  $("g" + id).onmouseleave = () => $("l" + id).textContent = base;
+}
+const horiz = (id, l) => { const mx = Math.max(1, ...l.map(x => x[1])); $(id).innerHTML = l.map(([k, v]) => `<span>${k}</span><i style="width:${v / mx * 100}%"></i><b>${v}</b>`).join(""); };
+function pintar() {
+  document.querySelectorAll("#seg button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.n === n));
+  const a = hoy - n + 1, en = (x, y) => peds.filter(p => dia(p.f) >= x && dia(p.f) <= y), ya = en(a, hoy), an = en(a - n, a - 1);
+  const v = suma(vis, a, hoy), v0 = suma(vis, a - n, a - 1), rs = suma(ress, a, hoy), r0 = suma(ress, a - n, a - 1), ven = l => l.filter(p => p.e === "Confirmado").reduce((s, p) => s + p.total, 0);
+  const cmp = (x, y) => { const c = y ? Math.round((x - y) / y * 100) : 0; return c ? `${Math.abs(c)}% ${c > 0 ? "más" : "menos"} que los ${n} días anteriores` : `Igual que los ${n} días anteriores`; };
+  $("k").innerHTML = [["Visitas", v.toLocaleString("es-PE"), cmp(v, v0)], ["Pedidos", ya.length, `${Math.round(ya.length / Math.max(1, v) * 100)} de cada 100 visitas`], ["Reservas", rs, cmp(rs, r0)], ["Ventas confirmadas", sol(ven(ya)), cmp(ven(ya), ven(an))]].map(([t, x, c]) => `<div><p>${t}</p><strong>${x}</strong><small>${c}</small></div>`).join("");
+  const ds = Array.from({ length: n }, (_, i) => a + i), pd = {}; ya.forEach(p => pd[dia(p.f)] = (pd[dia(p.f)] || 0) + 1);
+  barras(1, ds.map(d => [d, vis[d] || 0]), "visita", "visitas"); barras(2, ds.map(d => [d, pd[d] || 0]), "pedido", "pedidos");
+  const pc = {}, mc = {}; ya.forEach(p => { p.items.forEach(([k, c]) => pc[P[k].n] = (pc[P[k].n] || 0) + c); mc[p.modo] = (mc[p.modo] || 0) + 1; });
+  const ord = o => Object.entries(o).sort((x, y) => y[1] - x[1]), tp = ord(pc).slice(0, 6); horiz("pl", tp); horiz("mo", ["Delivery", "Recojo en local", "En mesa"].map(m => [m, mc[m] || 0]));
+  $("tb").innerHTML = ds.toReversed().map(d => `<tr><td>${fecha(d)}</td><td class="n">${vis[d] || 0}</td><td class="n">${pd[d] || 0}</td></tr>`).join("");
+  $("lp").innerHTML = peds.slice(0, 8).map((p, i) => `<tr><td>${fecha(dia(p.f))} ${p.mio != null ? '<span class="tuyo">Tu prueba</span>' : ""}</td><td>${p.items.map(([k, c]) => `${+c} x ${P[k].n}`).join(", ")}</td><td class="n">${sol(p.total)}</td><td><select data-i="${i}" id="s${i}" aria-label="Estado del pedido">${["Por confirmar", "Confirmado", "Cancelado"].map(e => `<option${e === p.e ? " selected" : ""}>${e}</option>`).join("")}</select></td></tr>`).join("");
+  texto = [`*${NEGOCIO.nombre}: últimos ${n} días*`, `Visitas: ${v}`, `Pedidos: ${ya.length}`, `Reservas: ${rs}`, `Ventas confirmadas: ${sol(ven(ya))}`, `Más pedido: ${tp[0]?.[0] || "sin pedidos"}`, "(Datos de ejemplo)"].join("\n");
+}
+$("seg").addEventListener("click", e => { if (e.target.dataset.n) { n = +e.target.dataset.n; pintar(); } });
+$("lp").addEventListener("change", e => { const p = peds[e.target.dataset.i], i = e.target.id; p.e = e.target.value; if (p.mio != null) try { const l = lee("pedidos").filter(x => Array.isArray(x.items)); l[p.mio].e = p.e; localStorage.setItem("reg_pedidos", JSON.stringify(l)); } catch {} pintar(); $(i).focus(); });
+$("res").addEventListener("click", async () => { try { await navigator.clipboard.writeText(texto); $("res").textContent = "Resumen copiado"; } catch { $("res").textContent = "No se pudo copiar"; } setTimeout(() => $("res").textContent = "Copiar resumen", 2500); });
+pintar();
+}
+</script>
+</body>
+</html>

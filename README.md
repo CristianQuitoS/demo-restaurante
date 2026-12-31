@@ -1,51 +1,49 @@
 # Página web para restaurantes con pedidos por WhatsApp
 
-Demo de una cevichería ficticia. El cliente ve la carta, arma su pedido y lo envía por WhatsApp.
+Demo de una cevichería ficticia: el cliente ve la carta, arma su pedido, reserva y encuentra el local. El dueño ve un panel con sus resultados.
 
-## Funciones
+- [Ver la página](https://cristianquitos.github.io/demo-restaurante/)
+- [Ver el panel del dueño](https://cristianquitos.github.io/demo-restaurante/panel.html)
 
-- Portada con capas en movimiento y plato superpuesto
-- Carrusel de platos favoritos y carta con fotos
-- Reserva de mesa por WhatsApp, con horas según el horario del local
-- Botón de WhatsApp siempre visible
-- Vista previa con foto al compartir el enlace
-- Detalle de cada plato en grande
-- Nivel de picante por plato
-- Carta con filtro por categoría
-- Carrito con cantidades y total
-- Delivery, recojo o consumo en mesa
-- Mensaje de WhatsApp con el pedido ya escrito
+## Para el cliente
+
+- Carta con fotos, filtros y detalle de cada plato
+- Carrito con nivel de picante; delivery, recojo o consumo en mesa
+- Pedido y reserva que salen como mensaje de WhatsApp
+- Ubicación con mapa, referencia, Google Maps y Waze
+- Asistente automático que responde sobre horario, ubicación, delivery, pagos y platos
 - Aviso de abierto o cerrado según la hora de Lima
-- Diseño adaptado a celular
 
-## Tecnología
+## Para el dueño
 
-HTML, CSS y JavaScript, sin librerías. No necesita instalación ni servidor.
+- Visitas, pedidos, reservas y ventas confirmadas de los últimos 7 o 30 días
+- Platos más pedidos y forma de entrega
+- Estado de cada pedido y resumen para copiar
+
+El panel es una demostración: usa datos de ejemplo y los pedidos hechos en el mismo navegador.
+
+## Archivos
+
+| Archivo | Contenido |
+|---|---|
+| `datos.js` | Datos del negocio, carta y respuestas del asistente. **Se cambia para cada cliente** |
+| `index.html` | Página del restaurante |
+| `panel.html` | Panel del dueño |
+| `fotos/` | Fotos de los platos y `portada.jpg` para la vista previa en WhatsApp |
+
+HTML, CSS y JavaScript, sin librerías ni instalación.
 
 ## Cómo adaptarla
 
-Abre `index.html` y busca `DATOS DEL NEGOCIO`:
+1. En `datos.js` cambia nombre, WhatsApp, dirección, referencia, coordenadas, horario, delivery, pagos y carta.
+2. Reemplaza las fotos. Las de platos, verticales de unos 720 x 800 px; `portada.jpg`, de 1200 x 630 px.
+3. En `index.html` cambia el título, las etiquetas `og:`, los textos de portada y quita la franja "Demo".
 
-1. Cambia el nombre, la dirección, los pagos y el horario.
-2. Escribe el número en `whatsapp`, con código de país y sin `+`. Si queda vacío, WhatsApp deja elegir el contacto.
-3. Reemplaza los platos y precios de `CARTA`. Los que tienen `dest: true` salen en "Los favoritos de la casa".
-4. Cambia las fotos de la carpeta `fotos` por las del negocio. Cada plato indica la suya, por ejemplo `foto: "fotos/ceviche.jpg"`. Usa fotos verticales de unos 720 x 800 px.
+## Siguiente etapa
 
-Agrega `pica: true` a los platos donde el cliente elige el picante.
-
-Para la vista previa, cambia las etiquetas `og:` del inicio (título, descripción y dirección) y reemplaza `fotos/portada.jpg` por una imagen de 1200 x 630 px.
-
-Cambia también en el HTML el `<title>`, la descripción `claude:search`, los textos de portada, "Sabor de playa" y pie de página, y quita la franja "Demo". Los colores están en `:root`.
-
-## Cómo publicarla con GitHub Pages
-
-1. Sube `index.html`, `README.md` y la carpeta `fotos` a un repositorio público.
-2. Entra a **Settings > Pages**.
-3. Elige **Deploy from a branch**, la rama `main` y la carpeta `/ (root)`.
-
-## Límites
-
-Los pedidos y reservas no se guardan en una base de datos ni se cobran en línea: el negocio los confirma por WhatsApp.
+- API con Spring Boot y base de datos para registrar visitas, pedidos y reservas de todos los clientes
+- Panel con contraseña y edición de carta y precios
+- Asistente conectado a la API oficial de WhatsApp
 
 ## Fotos
 
