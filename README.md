@@ -7,6 +7,7 @@ Demo de una cevichería ficticia: el cliente ve la carta, arma su pedido, reserv
 
 ## Para el cliente
 
+- Promociones con precio en la portada, buscador y categorías con foto
 - Carta con fotos, filtros y detalle de cada plato
 - Carrito con nivel de picante; delivery, recojo o consumo en mesa
 - Pedido y reserva que salen como mensaje de WhatsApp
@@ -26,7 +27,7 @@ El panel es una demostración: usa datos de ejemplo y los pedidos hechos en el m
 
 | Archivo | Contenido |
 |---|---|
-| `datos.js` | Datos del negocio, carta y respuestas del asistente. **Se cambia para cada cliente** |
+| `datos.js` | Datos del negocio, carta, promociones y respuestas del asistente. **Se cambia para cada cliente** |
 | `index.html` | Página del restaurante |
 | `panel.html` | Panel del dueño |
 | `fotos/` | Fotos de los platos y `portada.jpg` para la vista previa en WhatsApp |
@@ -37,7 +38,7 @@ HTML, CSS y JavaScript, sin librerías ni instalación.
 
 1. En `datos.js` cambia nombre, WhatsApp, dirección, referencia, coordenadas, horario, delivery, pagos y carta.
 2. Reemplaza las fotos. Las de platos, verticales de unos 720 x 800 px; `portada.jpg`, de 1200 x 630 px.
-3. En `index.html` cambia el título, las etiquetas `og:`, los textos de portada y quita la franja "Demo".
+3. En `index.html` cambia el título, las etiquetas `og:`, la sección "Sabor de playa", los datos legales del pie y quita la franja "Demo".
 
 ## Siguiente etapa
 

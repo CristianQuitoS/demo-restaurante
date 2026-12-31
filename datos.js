@@ -34,4 +34,11 @@ const CARTA = [
   { id: "mr", cat: "Bebidas", n: "Refresco de maracuyá", d: "Bien helado, vaso grande", p: 12, foto: "fotos/maracuya.jpg" },
   { id: "du", cat: "Combos", n: "Dúo marino", d: "Ceviche con chicharrón y jarra de chicha", p: 69, t: "Para dos", foto: "fotos/duo.jpg" }
 ];
+// Promociones de la portada: el id es el de un plato de la CARTA, de ahí salen la foto y el precio.
+// La primera usa la escena de playa; "fondo" es el color de las demás.
+const PROMOS = [
+  { id: "du", t: "Dúo marino para dos", d: "Ceviche con chicharrón y una jarra de chicha morada." },
+  { id: "ja", t: "Jalea para la mesa", d: "Pescado y mariscos crocantes, con yuca y salsa criolla.", fondo: "#ff8a6e" },
+  { id: "ca", t: "Causa que enamora", d: "Papa amarilla, palta y langostinos.", fondo: "#ffd53d" }
+];
 // ===== FIN DE LOS DATOS =====

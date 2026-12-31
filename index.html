@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cevichería El Pregón</title>
-<meta name="claude:search" content="Página web de demostración para una cevichería ficticia. El visitante ve platos destacados, filtra la carta, arma su pedido y pide una reserva por WhatsApp. Estilo alegre de playa: mar turquesa, arena, sol y coral, con un plato de ceviche que flota sobre una playa ilustrada y fotos de cada plato. Sirve como plantilla de restaurante con carrito y reservas.">
+<meta name="claude:search" content="Página web de demostración para una cevichería ficticia. El visitante ve platos destacados, filtra la carta, arma su pedido y pide una reserva por WhatsApp. Funciona como una tienda, con promociones, buscador y categorías. Estilo alegre de playa: mar turquesa, arena, sol y coral, con un plato de ceviche que flota sobre una playa ilustrada y fotos de cada plato. Sirve como plantilla de restaurante con carrito y reservas.">
 <!-- Vista previa al compartir el enlace: cambia textos y dirección para cada cliente -->
 <meta name="description" content="Mira la carta, arma tu pedido y reserva tu mesa por WhatsApp.">
 <meta property="og:type" content="website">
@@ -44,33 +44,36 @@ a{color:inherit}button,input,textarea,select{font:inherit;color:inherit}button{c
 
 <style>
 .demo a{font-weight:600}.demo{background:var(--tinta);color:#fff;font-size:14px;text-align:center;padding:7px 16px}
-nav{position:sticky;top:0;z-index:5;background:#fff;padding:10px max(5vw,16px)}
-nav .in{display:flex;align-items:center;gap:22px}
-.logo{font-size:27px;text-decoration:none}nav .logo{margin-right:auto;color:#00708c}
+nav{position:sticky;top:0;z-index:5;background:#fff;padding:10px max(5vw,16px);box-shadow:0 1px 0 #d3eef1}
+nav .in{display:flex;align-items:center;gap:18px}
+.logo{font-size:29px;text-decoration:none;color:#00708c;white-space:nowrap}
+#busf{flex:1;position:relative;max-width:430px;margin-inline:auto}#bus{border-color:transparent;background:var(--espuma);border-radius:999px;padding:10px 46px 10px 20px}#bus:focus{border-color:var(--dato,#00708c);background:#fff;outline:0}#busf svg{position:absolute;right:16px;top:13px;pointer-events:none}
 nav a:not(.logo){font-weight:600;text-decoration:none;padding:10px 0}nav a:hover{text-decoration:underline}
-#abrir{min-height:44px;padding:8px 18px;white-space:nowrap}
-@media(max-width:760px){html{scroll-padding-top:116px}nav{padding-bottom:2px}nav .in{flex-wrap:wrap;gap:2px 0;justify-content:space-between}nav .in::after{content:"";order:1;flex-basis:100%}nav a:not(.logo){order:2;padding:9px 0;font-size:16px}#abrir{order:0}.logo{font-size:23px}}
-@media(min-width:761px){h1 span{display:block}h1{max-width:none}}
-.hero{position:relative;z-index:2;background:var(--cielo);padding:0 max(5vw,16px);height:clamp(570px,48vw,900px);display:flex;align-items:flex-start}
-.hero>svg{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
-.plato3{position:absolute;right:max(3vw,calc(50% - 640px));bottom:-9vw;width:min(46vw,760px);z-index:3;pointer-events:none}.plato3 img{display:block;width:100%;height:auto;filter:drop-shadow(0 26px 18px #063b5259)}
-.gav{animation:g 26s linear infinite}@keyframes g{from{transform:translateX(420px)}to{transform:translateX(-1000px)}}
-.hero .in{position:relative;width:100%;margin-block:0;padding-top:clamp(24px,2.6vw,50px)}
-h1{font-size:clamp(44px,5.3vw,88px);max-width:9.5em}
-.hero .txt{max-width:62%}.hero p{font-size:20px;margin:14px 0 34px;max-width:42ch}
-.acc{display:flex;flex-wrap:wrap;gap:12px}
-.estado{display:inline-flex;align-items:center;gap:9px;margin-top:20px;font-weight:600;background:#fff;border-radius:999px;padding:6px 16px}
-.estado i{width:12px;height:12px;border-radius:50%;background:#1f8a3b;flex:none}.estado.no i{background:var(--coral)}
-.estado.pin{margin-top:10px}.pin svg{flex:none}
-.m1{animation:m 7s ease-in-out infinite alternate}.m2{animation:m 9s ease-in-out infinite alternate-reverse}.bo{animation:b 5s ease-in-out infinite alternate}
-@keyframes m{from{transform:translateX(-26px)}to{transform:translateX(26px)}}@keyframes b{from{transform:translateY(-4px)}to{transform:translateY(5px)}}
-@media(max-width:760px){.hero{height:auto;display:block;padding:0}.hero .in{padding:24px max(5vw,16px) 34px}.hero .txt{max-width:none}.hero{display:flex;flex-direction:column}.hero .in{order:0}.hero>svg{order:1;position:static;display:block;height:330px}.plato3{right:50%;transform:translateX(50%);bottom:-64px;width:min(86vw,440px)}}
+#abrir{min-height:46px;padding:8px 18px;white-space:nowrap;gap:9px}
+@media(max-width:900px){nav a:not(.logo){display:none}}
+@media(max-width:600px){html{scroll-padding-top:126px}nav .in{flex-wrap:wrap;gap:8px;justify-content:space-between}#busf{order:3;flex:1 0 100%;max-width:none}.logo{font-size:25px}}
+#promos{position:relative;background:var(--cielo)}
+#car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}#car::-webkit-scrollbar{display:none}
+.sl{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;position:relative;overflow:hidden;height:clamp(430px,37vw,640px);padding:0 max(5vw,16px)}
+.sl>svg{position:absolute;inset:0;width:100%;height:100%}.sl>.in{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;padding-top:clamp(26px,3.4vw,60px)}
+.sl .t{font:400 clamp(40px,5.2vw,80px)/1.02 "Lilita One",Impact,sans-serif;margin:0;max-width:8.500em}.sl p{font-size:19px;margin:12px 0 20px;max-width:30ch}
+@media(min-width:761px){.sl:first-child .t{max-width:none}}
+.pre{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.pre b{font:400 clamp(34px,3.4vw,48px)/1 "Lilita One",Impact,sans-serif;background:var(--sol);border-radius:18px;padding:12px 18px;transform:rotate(-3deg);white-space:nowrap}.sl:not(:first-child) .pre b{background:#fff}
+.plato3{position:absolute;right:max(3vw,calc(50% - 600px));bottom:2vw;width:min(45vw,690px);z-index:1}.plato3 img{display:block;width:100%;height:auto;filter:drop-shadow(0 22px 16px #063b5259)}
+.sl>img{position:absolute;right:0;top:0;width:56%;height:100%;object-fit:cover;clip-path:ellipse(92% 118% at 100% 50%)}
+.m1{animation:m 7s ease-in-out infinite alternate}.m2{animation:m 9s ease-in-out infinite alternate-reverse}.bo{animation:b 5s ease-in-out infinite alternate}.gav{animation:g 26s linear infinite}
+@keyframes m{from{transform:translateX(-26px)}to{transform:translateX(26px)}}@keyframes b{from{transform:translateY(-4px)}to{transform:translateY(5px)}}@keyframes g{from{transform:translateX(420px)}to{transform:translateX(-1000px)}}
+.ctl{position:absolute;z-index:3;right:max(5vw,16px);bottom:16px;display:flex;gap:8px;align-items:center}.ctl button{width:46px;height:46px;border:0;border-radius:50%;background:#fff;font-size:22px;font-weight:800}.ctl button:hover{background:var(--sol)}#cual{background:#fff;border-radius:999px;padding:4px 12px;font-weight:600;font-size:15px}
+.tira{background:var(--tinta);color:#fff;padding:13px max(5vw,16px)}.tira .in{display:flex;flex-wrap:wrap;gap:8px 34px;justify-content:space-between}
+.estado{display:inline-flex;align-items:center;gap:9px;font-weight:600}.estado i{width:12px;height:12px;border-radius:50%;background:#52d273;flex:none}.estado.no i{background:#ff8a6e}.pin svg{flex:none}
+@media(max-width:760px){.sl{height:560px}.sl .t{max-width:none}.sl:first-child>svg{top:auto;bottom:0;height:330px}.sl:first-child{background:var(--cielo)}.plato3{right:50%;transform:translateX(50%);bottom:62px;width:min(88vw,420px)}.sl>img{width:100%;height:50%;top:auto;bottom:0;clip-path:ellipse(120% 100% at 50% 100%)}}
 </style>
 <div class="demo">Demo: el negocio, los precios y los datos son ficticios. Fotos referenciales. <a href="panel.html">Ver el panel del dueño</a></div>
-<nav><div class="in"><a class="logo" href="#inicio" data-n="nombre">El Pregón</a><a href="#platosd">Platos</a><a href="#carta">Carta</a><a href="#reservas">Reservas</a><a href="#visitanos">Ubicación</a><button class="btn" id="abrir" type="button">Mi pedido (<span id="cant">0</span>)</button></div></nav>
+<nav><div class="in"><a class="logo" href="#inicio" data-n="nombre">El Pregón</a><form id="busf" role="search"><input id="bus" type="search" placeholder="¿Qué se te antoja?" aria-label="Buscar un plato" autocomplete="off"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#063b52" stroke-width="2.500" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="6.500"/><path d="m14 14 6 6"/></svg></form><a href="#carta">Carta</a><a href="#reservas">Reservas</a><a href="#visitanos">Ubicación</a><button class="btn" id="abrir" type="button"><svg width="22" height="20" viewBox="0 0 22 20" fill="none" stroke="#fff" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 2h3l2.500 10h11L20 5H5"/><circle cx="8" cy="17" r="1.300"/><circle cx="16" cy="17" r="1.300"/></svg><span>Mi pedido (<span id="cant">0</span>)</span></button></div></nav>
 
-<header class="hero" id="inicio">
-<svg viewBox="0 0 1200 620" preserveAspectRatio="xMaxYMax slice" role="img" aria-label="Playa soleada con un bote de pescador, una sombrilla y un plato de ceviche">
+<header id="inicio"><h1 class="oc">Cevichería El Pregón: carta, pedidos y reservas</h1>
+<section id="promos" aria-label="Promociones"><div id="car" tabindex="0">
+<div class="sl"><svg viewBox="0 0 1200 620" preserveAspectRatio="xMaxYMid slice" role="img" aria-label="Playa soleada con un bote de pescador, una sombrilla y un plato de ceviche">
 <rect width="1200" height="620" fill="url(#ci)"/>
 <g data-v=".34"><circle cx="905" cy="172" r="98" fill="#fff0a3"/><circle cx="905" cy="172" r="70" fill="#ffd53d"/></g>
 <g data-v=".2" fill="#fff"><path transform="translate(76 128)" d="M560 122q4-30 34-28 12-28 44-20 26-14 42 14 34-4 36 34z"/><path d="M1040 92q4-22 26-20 12-22 38-12 26-6 30 32z"/></g>
@@ -84,24 +87,30 @@ h1{font-size:clamp(44px,5.3vw,88px);max-width:9.5em}
 <path d="M1068 566 1030 262" stroke="#fff" stroke-width="12" stroke-linecap="round"/><path d="M1068 566 1030 262" stroke="#b9dfe4" stroke-width="4"/>
 <g transform="rotate(-8 1030 270)"><path d="M846 306a186 160 0 0 1 372 0z" fill="#ff6a4d"/><path d="M908 306q12-110 124-160-150 20-186 160zM994 306q0-96 38-160 40 64 40 160zM1158 306q-16-110-126-160 152 20 186 160z" fill="#fff"/><path d="M846 306q31 20 62 0 43 20 86 0 39 20 78 0 43 20 86 0 30 20 60 0z" fill="#c9371f"/><circle cx="1032" cy="146" r="9" fill="#ffd53d"/></g>
 <g transform="translate(470 566)"><path d="M0-34 10-11 35-10 15 5 22 29 0 15-22 29-15 5-35-10-10-11z" fill="#ff7a5c" stroke="#d93a22" stroke-width="5" stroke-linejoin="round"/></g>
-</svg>
-<div class="in"><div class="txt"><h1><span>Del mar a tu mesa,</span> <span>con alegría</span></h1>
-<p>Ceviches, arroces y jaleas para disfrutar en familia. Pide o reserva por WhatsApp.</p>
-<div class="acc"><a class="btn" href="#carta">Pedir ahora</a><a class="btn sol" href="#reservas">Reservar mesa</a></div>
-<div class="estado" id="estado"><i></i><span></span></div><br><a class="estado pin" href="#visitanos"><svg width="18" height="22" viewBox="0 0 18 22" aria-hidden="true"><path d="M9 0a9 9 0 0 1 9 9c0 6-9 13-9 13S0 15 0 9a9 9 0 0 1 9-9z" fill="#d93a22"/><circle cx="9" cy="9" r="3.500" fill="#fff"/></svg><span id="refe"></span></a></div></div>
-<div class="plato3" id="plato3"><img src="fotos/plato.webp" width="1100" height="525" alt="Ceviche con camote, choclo, cancha y chicharrón en un plato azul"></div>
+</svg><div class="plato3" id="plato3"><img src="fotos/plato.webp" width="1100" height="525" alt="Ceviche con camote, choclo, cancha y chicharrón en un plato azul"></div><div class="in" id="p0"></div></div>
+</div><div class="ctl"><span id="cual" aria-live="polite"></span><button type="button" id="pant" aria-label="Promoción anterior">‹</button><button type="button" id="psig" aria-label="Promoción siguiente">›</button></div></section>
+<div class="tira"><div class="in"><span class="estado" id="estado"><i></i><span></span></span><a class="estado pin" href="#visitanos"><svg width="18" height="22" viewBox="0 0 18 22" aria-hidden="true"><path d="M9 0a9 9 0 0 1 9 9c0 6-9 13-9 13S0 15 0 9a9 9 0 0 1 9-9z" fill="#d93a22"/><circle cx="9" cy="9" r="3.500" fill="#fff"/></svg><span id="refe"></span></a><span class="estado">Delivery, recojo o en mesa</span></div></div>
 </header>
 
 <style>
-#platosd{background:var(--arena);padding-top:calc(9vw + 40px);overflow:hidden}
+.oc{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;margin-top:24px}
+#tiles button{border:0;background:none;padding:0;font:400 21px "Lilita One",Impact,sans-serif;text-align:center}#tiles span{display:block;aspect-ratio:1;border-radius:50%;overflow:hidden;margin-bottom:10px;border:6px solid var(--mar);transition:border-color .2s,transform .2s}#tiles button:hover span{border-color:var(--coral);transform:translateY(-4px)}
+#tiles img,#tiles svg{display:block;width:100%;height:100%;object-fit:cover}
+@media(max-width:760px){#tiles{display:flex;overflow-x:auto;gap:14px;margin-inline:calc(max(5vw,16px)*-1);padding-inline:max(5vw,16px);scrollbar-width:none}#tiles button{flex:0 0 112px;font-size:18px}}
+</style>
+<section class="band" id="categorias" style="padding-bottom:clamp(30px,4vw,50px)"><div class="in"><h2>¿Qué vas a pedir?</h2><div id="tiles"></div></div></section>
+
+<style>
+#platosd{background:var(--arena);overflow:hidden}
 .cab{display:flex;justify-content:space-between;align-items:end;gap:16px}.fle{display:flex;gap:8px}.fle button{width:48px;height:48px;border:0;border-radius:50%;background:#fff;font-size:22px;font-weight:800}.fle button:hover{background:var(--sol)}
 #dest{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;margin:26px calc(50% - 50vw) 0;padding:6px max(5vw,16px,calc(50vw - 590px)) 26px;scroll-padding-inline:max(5vw,16px,calc(50vw - 590px));scrollbar-width:none}#dest::-webkit-scrollbar{display:none}
-#dest article{position:relative;flex:0 0 min(330px,78vw);scroll-snap-align:start;border-radius:30px;overflow:hidden;background:var(--tinta);color:#fff;transition:transform .3s}
-#dest img{display:block;width:100%;height:440px;object-fit:cover;transition:transform .6s}#dest article:hover{transform:translateY(-6px)}#dest article:hover img{transform:scale(1.07)}
+#dest article{position:relative;flex:0 0 min(290px,76vw);scroll-snap-align:start;border-radius:30px;overflow:hidden;background:var(--tinta);color:#fff;transition:transform .3s}
+#dest img{display:block;width:100%;height:380px;object-fit:cover;transition:transform .6s}#dest article:hover{transform:translateY(-6px)}#dest article:hover img{transform:scale(1.07)}
 #dest .cap{position:absolute;inset:auto 0 0;padding:90px 20px 20px;background:linear-gradient(transparent,#042c3ed9 45%,#042c3e)}
 #dest h3{font-size:23px;line-height:1.15;margin:0 0 4px}#dest p{font-size:16px}#dest .pie{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}
 #dest b{font:400 29px "Lilita One",Impact,sans-serif;white-space:nowrap;color:var(--sol)}#dest .num span{color:#fff}#dest .num button{color:var(--tinta)}#dest .mas{color:var(--tinta)}
-@media(max-width:760px){#platosd{padding-top:104px}#dest img{height:400px}}
+
 </style>
 <section class="band" id="platosd"><div class="in"><div class="cab"><h2>Los favoritos de la casa</h2><div class="fle"><button type="button" id="ant" aria-label="Platos anteriores">‹</button><button type="button" id="sig" aria-label="Más platos">›</button></div></div><div id="dest" tabindex="0" aria-label="Platos favoritos"></div></div></section>
 
@@ -113,28 +122,29 @@ h1{font-size:clamp(44px,5.3vw,88px);max-width:9.5em}
 .nos li{background:#fff;border-radius:20px;padding:16px 20px}.nos li strong{display:block;font-size:19px}
 @media(max-width:700px){.nos .in{grid-template-columns:minmax(0,1fr)}}
 </style>
-<svg class="ola" style="background:var(--arena)" viewBox="0 0 1200 54" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30q75-34 150 0t150 0 150 0 150 0 150 0 150 0 150 0 150 0v30H0z" fill="#12c2d3"/></svg>
-<section class="band nos"><div class="in"><div class="col sube"><img src="fotos/causa.jpg" alt="Causa de langostinos" loading="lazy"><img src="fotos/ceviche-mixto.jpg" alt="Ceviche mixto" loading="lazy"><img src="fotos/jalea.jpg" alt="Jalea mixta" loading="lazy"></div><div><h2>Sabor de playa, trato de casa</h2><p>Cocinamos cada ceviche cuando lo pides. Ven con tu familia, junta las mesas y quédate a conversar.</p>
-<ul><li><strong>Hecho al momento</strong>El limón se exprime cuando llega tu pedido.</li><li><strong>A tu gusto</strong>Sin picante, medio o bien bravo: tú eliges.</li><li><strong>Para compartir</strong>Porciones y combos pensados para la mesa.</li></ul></div></div></section>
-<svg class="ola" style="background:var(--mar)" viewBox="0 0 1200 54" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30q75-34 150 0t150 0 150 0 150 0 150 0 150 0 150 0 150 0v30H0z" fill="#fff"/></svg>
+
 <style>
 #carta .top{display:flex;flex-wrap:wrap;gap:18px 28px;align-items:end;justify-content:space-between;margin-bottom:26px}
 #filtros{display:flex;flex-wrap:wrap;gap:8px}
 #filtros button{min-height:44px;padding:8px 16px;border:2px solid var(--tinta);border-radius:999px;background:#fff;font-weight:600}
 #filtros [aria-pressed=true]{background:var(--tinta);color:#fff}
-#platos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:56px}
-.plato{display:grid;grid-template-columns:116px minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:16px 0;border-top:2px solid #d3eef1}
+#platos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px 22px}
+.plato{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto 1fr auto;gap:5px 8px;align-items:center}
 #dest .cap{pointer-events:none}#dest .cap button{pointer-events:auto}
-.fot,.ver{padding:0;border:0;background:none}.ver{display:block;width:100%}.fot{grid-row:1/3;width:116px;height:116px;border-radius:22px;overflow:hidden}.fot img,.fot svg{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s}.plato:hover .fot>*{transform:scale(1.1)}
-.plato h3{font-size:20px;line-height:1.2;margin:0;align-self:end}.plato p{color:var(--gris);font-size:16px;line-height:1.4;align-self:start}
-.plato b{font:400 25px "Lilita One",Impact,sans-serif;text-align:right;color:var(--coral);white-space:nowrap}
-@media(max-width:480px){.plato{grid-template-columns:92px minmax(0,1fr) auto;gap:4px 12px}.fot{width:92px;height:92px;grid-row:1/4}.plato p{grid-column:2/4}.plato .mas,.plato .num{grid-column:2/4;justify-self:start}}
-.tag{display:inline-block;background:var(--sol);border-radius:6px;padding:1px 8px;font-size:14px;font-weight:600;margin-left:6px}
+.fot,.ver{padding:0;border:0;background:none;display:block;width:100%}.fot{grid-column:1/-1;aspect-ratio:1/.92;border-radius:24px;overflow:hidden;margin-bottom:8px}.fot img,.fot svg{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s}.plato:hover .fot>*{transform:scale(1.06)}
+.plato h3{grid-column:1/-1;font-size:20px;line-height:1.2;margin:0}.plato p{grid-column:1/-1;grid-row:3;align-self:start;color:var(--gris);font-size:16px;line-height:1.4}
+.plato b{grid-row:4;font:400 27px "Lilita One",Impact,sans-serif;color:var(--coral);white-space:nowrap}.plato .mas,.plato .num{grid-row:4}.vacio{grid-column:1/-1;font-size:19px}
+@media(max-width:1000px){#platos{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tag{display:inline-block;background:var(--sol);border-radius:6px;padding:1px 8px;font-size:14px;font-weight:600;margin-left:6px;vertical-align:2px}
 .mas{min-height:44px;border:0;border-radius:999px;background:var(--mar);font-weight:800;padding:6px 16px}.mas:hover{background:var(--sol)}
 .num{display:inline-flex;align-items:center;gap:4px;font-weight:800}.num button{width:44px;height:44px;border:0;border-radius:999px;background:var(--mar);font-size:21px;font-weight:800}.num span{min-width:26px;text-align:center}
-@media(max-width:760px){#platos{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){#platos{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px}.plato h3{font-size:18px}.plato b{font-size:23px}.plato .mas,.plato .num{grid-row:5;grid-column:1/-1}.plato .num{justify-content:space-between}#filtros{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(max(5vw,16px)*-1);padding-inline:max(5vw,16px);scrollbar-width:none}#filtros button{flex:none}}
 </style>
 <section class="band" id="carta"><div class="in"><div class="top"><h2>Nuestra carta</h2><div id="filtros" role="group" aria-label="Filtrar carta"></div></div><div id="platos"></div></div></section>
+<svg class="ola" style="background:#fff" viewBox="0 0 1200 54" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30q75-34 150 0t150 0 150 0 150 0 150 0 150 0 150 0 150 0v30H0z" fill="#12c2d3"/></svg>
+<section class="band nos"><div class="in"><div class="col sube"><img src="fotos/causa.jpg" alt="Causa de langostinos" loading="lazy"><img src="fotos/ceviche-mixto.jpg" alt="Ceviche mixto" loading="lazy"><img src="fotos/jalea.jpg" alt="Jalea mixta" loading="lazy"></div><div><h2>Sabor de playa, trato de casa</h2><p>Cocinamos cada ceviche cuando lo pides. Ven con tu familia, junta las mesas y quédate a conversar.</p>
+<ul><li><strong>Hecho al momento</strong>El limón se exprime cuando llega tu pedido.</li><li><strong>A tu gusto</strong>Sin picante, medio o bien bravo: tú eliges.</li><li><strong>Para compartir</strong>Porciones y combos pensados para la mesa.</li></ul></div></div></section>
+<svg class="ola" style="background:var(--mar)" viewBox="0 0 1200 54" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30q75-34 150 0t150 0 150 0 150 0 150 0 150 0 150 0 150 0v30H0z" fill="#ffd53d"/></svg>
 
 <style>
 #reservas{background:var(--sol)}#reservas .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px 60px;align-items:center}
@@ -166,8 +176,12 @@ footer{background:var(--mar);padding:30px max(5vw,16px)}footer .in{display:flex;
 <div><h3>Delivery</h3><p id="deli"></p></div>
 <div><h3>Cómo pagar</h3><p id="pagos"></p></div>
 </div></section>
-<svg class="ola" viewBox="0 0 1200 54" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30q75-34 150 0t150 0 150 0 150 0 150 0 150 0 150 0 150 0v30H0z" fill="#12c2d3"/></svg>
-<footer><div class="in"><span class="logo" data-n="nombre">El Pregón</span><span>Ceviches y mariscos</span></div></footer>
+<svg class="ola" viewBox="0 0 1200 54" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30q75-34 150 0t150 0 150 0 150 0 150 0 150 0 150 0 150 0v30H0z" fill="#063b52"/></svg>
+<style>
+footer{background:var(--tinta);color:#fff}#pie{display:grid!important;grid-template-columns:1.300fr 1fr 1fr 1fr;gap:28px 40px;align-items:start}#pie .logo{color:var(--sol);font-size:34px}#pie h3{font-size:18px;margin:0 0 6px}#pie a,#pie button{display:block;color:#fff;background:none;border:0;padding:7px 0;min-height:40px;text-decoration:none;text-align:left}#pie a:hover,#pie button:hover{text-decoration:underline}#pie p{margin-top:8px;max-width:30ch}footer :focus-visible{outline-color:#fff}
+@media(max-width:760px){#pie{grid-template-columns:repeat(2,minmax(0,1fr))}#pie>div:first-child{grid-column:1/-1}}
+</style>
+<footer><div class="in" id="pie"><div><span class="logo" data-n="nombre">El Pregón</span><p>Ceviches y mariscos hechos al momento.</p></div><div><h3>Carta</h3><div id="pcat"></div></div><div><h3>Visítanos</h3><a href="#visitanos">Ubicación y horario</a><a href="#reservas">Reservar mesa</a><a href="panel.html">Panel del dueño</a></div><div><h3>Legales</h3><p>Términos, privacidad y libro de reclamaciones: se completan con los datos de cada restaurante.</p></div></div></footer>
 
 <style>
 dialog{border:0;padding:0;margin:0 0 0 auto;width:min(460px,100%);height:100dvh;max-height:none;max-width:none;background:#fff;color:var(--tinta)}
@@ -222,8 +236,9 @@ fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}legend{
 
 const VASO = '<svg viewBox="0 0 320 320" aria-hidden="true"><rect width="320" height="320" fill="#12c2d3"/><ellipse cx="166" cy="284" rx="92" ry="14" fill="#063b52" opacity=".18"/><path d="M92 74h136l-16 196q-2 16-18 16h-68q-16 0-18-16z" fill="#e3fafb"/><path d="M99 118h122l-13 148q-1 12-13 12h-70q-12 0-13-12z" fill="#7a1b6b"/><path d="M99 118h122l-2 22H101z" fill="#a83a97"/><path d="M166 118 200 34" stroke="#ff7a5c" stroke-width="13" stroke-linecap="round"/><g transform="translate(96 84) scale(.72)"><circle r="68" fill="#5d9b1c"/><circle r="59" fill="#f3f7c9"/><g fill="#c3e03a"><use href="#gj"/><use href="#gj" transform="rotate(60)"/><use href="#gj" transform="rotate(120)"/><use href="#gj" transform="rotate(180)"/><use href="#gj" transform="rotate(240)"/><use href="#gj" transform="rotate(300)"/></g></g></svg>';
 const foto = p => p.foto ? `<img src="${p.foto}" alt="${p.n}" loading="lazy">` : VASO;
+const sinTilde = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 const $ = i => document.getElementById(i), sol = n => "S/ " + n;
-let car = {}, pic = {}, ver = "", zonaVer = "platos", cat = "Todo";
+let car = {}, pic = {}, ver = "", zonaVer = "platos", cat = "Todo", busca = "";
 const NIVEL = ["Sin picante", "Poco picante", "Picante", "Bien picante"];
 const campos = ["nom", "dirc", "nota"];
 try {
@@ -240,8 +255,8 @@ const num = p => `<span class="num"><button type="button" data-id="${p.id}" data
 const total = () => CARTA.reduce((s, p) => s + (car[p.id] || 0) * p.p, 0);
 
 function pintar() {
-  $("filtros").innerHTML = ["Todo", ...new Set(CARTA.map(p => p.cat))].map(c => `<button type="button" data-c="${c}" aria-pressed="${c === cat}">${c}</button>`).join("");
-  $("platos").innerHTML = CARTA.filter(p => cat === "Todo" || p.cat === cat).map(p => `<article class="plato"><button type="button" class="fot" data-ver="${p.id}" aria-label="Ver ${p.n} en grande">${foto(p)}</button><h3>${p.n}${p.t ? `<span class="tag">${p.t}</span>` : ""}</h3><b>${sol(p.p)}</b><p>${p.d}</p>${car[p.id] ? num(p) : `<button type="button" class="mas" data-id="${p.id}" data-d="1" aria-label="Agregar ${p.n}">Agregar</button>`}</article>`).join("");
+  $("filtros").innerHTML = ["Todo", ...new Set(CARTA.map(p => p.cat))].map(c => `<button type="button" data-c="${c}" aria-pressed="${!busca && c === cat}">${c}</button>`).join("");
+  $("platos").innerHTML = CARTA.filter(p => busca ? sinTilde(`${p.n} ${p.cat} ${p.d}`).includes(busca) : cat === "Todo" || p.cat === cat).map(p => `<article class="plato"><button type="button" class="fot" data-ver="${p.id}" aria-label="Ver ${p.n} en grande">${foto(p)}</button><h3>${p.n}${p.t ? `<span class="tag">${p.t}</span>` : ""}</h3><b>${sol(p.p)}</b><p>${p.d}</p>${car[p.id] ? num(p) : `<button type="button" class="mas" data-id="${p.id}" data-d="1" aria-label="Agregar ${p.n}">Agregar</button>`}</article>`).join("") || `<p class="vacio">No encontramos ese plato. Prueba con "ceviche", "arroz" o "jalea".</p>`;
   const v = CARTA.find(p => p.id === ver);
   if (v) $("detc").innerHTML = `${foto(v)}<div class="tx"><h2>${v.n}</h2><p>${v.d}.${v.pica ? " Eliges el picante en tu pedido." : ""}</p><div class="pie"><b>${sol(v.p)}</b>${car[v.id] ? num(v) : `<button type="button" class="mas" data-id="${v.id}" data-d="1">Agregar al pedido</button>`}</div></div>`;
   const x0 = $("dest").scrollLeft;
@@ -267,7 +282,7 @@ document.addEventListener("click", e => {
     ($(zona).querySelector(`[data-id="${id}"][data-d="${d}"]`) || $(zona).querySelector(`[data-id="${id}"]`) || $("cerrar")).focus();
   }
   if (b.dataset.ver) { ver = b.dataset.ver; zonaVer = b.closest("#dest") ? "dest" : "platos"; pintar(); $("det").showModal(); }
-  if (b.dataset.c) { cat = b.dataset.c; pintar(); $("filtros").querySelector("[aria-pressed=true]").focus(); }
+  if (b.dataset.c) { cat = b.dataset.c; busca = $("bus").value = ""; pintar(); $("filtros").querySelector("[aria-pressed=true]").focus({ preventScroll: true }); if (!b.closest("#filtros")) $("carta").scrollIntoView(); }
 });
 
 function mensaje() {
@@ -323,18 +338,33 @@ const pasa = d => $("dest").scrollBy({ left: d * 352, behavior: matchMedia("(pre
 $("ant").addEventListener("click", () => pasa(-1)); $("sig").addEventListener("click", () => pasa(1));
 $("dest").addEventListener("keydown", e => { if (e.target === $("dest") && /^Arrow(Left|Right)$/.test(e.key)) { e.preventDefault(); pasa(e.key === "ArrowLeft" ? -1 : 1); } });
 
+// Portada de promociones, categorías y buscador
+const promo = (x, i) => { const p = CARTA.find(c => c.id === x.id); return `<h2 class="t">${x.t}</h2><p>${x.d}</p><div class="pre"><b>${sol(p.p)}</b><button type="button" class="btn" data-pro="${p.id}" aria-label="Pedir ${p.n}">Lo quiero</button></div>`; };
+$("p0").innerHTML = promo(PROMOS[0]);
+$("car").insertAdjacentHTML("beforeend", PROMOS.slice(1).map(x => `<div class="sl" style="background:${x.fondo}">${foto(CARTA.find(c => c.id === x.id)).replace(' loading="lazy"', "")}<div class="in">${promo(x)}</div></div>`).join(""));
+const nPro = () => Math.round($("car").scrollLeft / $("car").clientWidth), vaPro = i => $("car").scrollTo({ left: ((i + PROMOS.length) % PROMOS.length) * $("car").clientWidth, behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
+const cual = () => { const t = `${nPro() + 1} de ${PROMOS.length}`; if ($("cual").textContent !== t) $("cual").textContent = t; };
+$("car").addEventListener("scroll", cual, { passive: true }); cual();
+$("pant").addEventListener("click", () => vaPro(nPro() - 1)); $("psig").addEventListener("click", () => vaPro(nPro() + 1));
+$("car").addEventListener("keydown", e => { if (e.target === $("car") && /^Arrow(Left|Right)$/.test(e.key)) { e.preventDefault(); vaPro(nPro() + (e.key === "ArrowLeft" ? -1 : 1)); } });
+$("car").addEventListener("click", e => { const b = e.target.closest("[data-pro]"); if (b) { mover(b.dataset.pro, 1); $("pedido").showModal(); } });
+const cats = [...new Set(CARTA.map(p => p.cat))];
+$("tiles").innerHTML = cats.map(c => `<button type="button" data-c="${c}"><span>${foto(CARTA.find(p => p.cat === c && p.foto) || CARTA.find(p => p.cat === c)).replace(/alt="[^"]*"/, 'alt=""')}</span>${c}</button>`).join("");
+$("pcat").innerHTML = cats.map(c => `<button type="button" data-c="${c}">${c}</button>`).join("");
+$("bus").addEventListener("input", () => { busca = sinTilde($("bus").value.trim()); cat = "Todo"; pintar(); if (busca) $("carta").scrollIntoView(); });
+$("busf").addEventListener("submit", e => { e.preventDefault(); $("carta").scrollIntoView(); });
+
 // Profundidad: cada capa de la portada baja a su propio ritmo
 if (!matchMedia("(prefers-reduced-motion:reduce)").matches) {
   const capas = [...document.querySelectorAll("[data-v]")]; let pend = false;
   const mueve = () => {
     pend = false; const y = Math.min(scrollY, 900);
     capas.forEach(c => c.style.transform = `translateY(${y * c.dataset.v}px)`);
-    $("plato3").firstElementChild.style.transform = `translateY(${-y * .07}px) rotate(${-y * .008}deg)`;
+    $("plato3").firstElementChild.style.transform = `translateY(${-y * .05}px) rotate(${-y * .008}deg)`;
   };
   addEventListener("scroll", () => { if (!pend) { pend = true; requestAnimationFrame(mueve); } }, { passive: true }); mueve();
 }
 // Asistente: responde con los datos de datos.js, sin costo ni servicios externos
-const sinTilde = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 const wa = t => `https://wa.me/${NEGOCIO.whatsapp}?text=${encodeURIComponent(t)}`;
 const persona = q => ["Hablar con una persona", wa(`Hola, ${NEGOCIO.nombre}. ${q || "Quisiera hacer una consulta."}`)];
 const irA = i => () => { cierra(); $(i).scrollIntoView(); };
